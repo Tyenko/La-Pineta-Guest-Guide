@@ -36,6 +36,8 @@ footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap
 .welcome-message p+p{margin-top:7px}
 .welcome-message p:first-child{font-weight:550}
 @media(max-width:760px){.hero{min-height:430px;min-height:clamp(400px,54svh,510px)}.hero::before{background-position:57% 43%;filter:blur(3px)}.hero .welcome{padding:92px 20px 40px}.welcome-logo{width:108px}.hero .welcome h1{font-size:clamp(40px,10vw,61px)}.hero .welcome h1 span{font-size:clamp(23px,6vw,35px)}.welcome-message{padding:23px 20px}.welcome-message p{line-height:1.6}.brand strong{font-size:23px}}
+
+.brand>span{text-align:center}.brand strong{font:italic 32px/1.05 Georgia,serif}.brand-subtitle{display:block;font:italic 18px/1.15 Georgia,serif;margin-top:3px}.brand small{margin-top:5px}@media(max-width:600px){.brand strong{font-size:25px}.brand-subtitle{font-size:15px}.brand small{font-size:8px;letter-spacing:1.6px}}
 </style>
 </head>
 <body id="top">
@@ -58,7 +60,7 @@ footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap
 <main>
 <section class="hero" aria-labelledby="titolo">
 <header>
-<a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-house"/></svg><span><strong>Casa di Antonella</strong><small>PULA · SUD SARDEGNA</small></span></a>
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-house"/></svg><span><strong>La Pineta</strong><span class="brand-subtitle">Casa Vacanze</span><small>PULA · SUD SARDEGNA</small></span></a>
 <button class="menu-toggle" type="button" aria-label="Apri menu" aria-controls="topnav" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 <nav id="topnav" class="topnav" aria-label="Navigazione principale"><a href="#casa" data-open="casa">La Casa</a><a href="#guida">Guida</a><a href="#wifi" data-open="wifi">Servizi</a><a href="#spiagge" data-open="spiagge">Dintorni</a><a href="#contatti" data-open="contatti">Contatti</a><a class="home-link" href="#top"><svg aria-hidden="true"><use href="#i-house"/></svg>Home</a></nav>
 </header>
