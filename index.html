@@ -1,4 +1,82 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Pineta | Guest Guide</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f6ef;color:#183f38;font:16px/1.6 system-ui,sans-serif}a{color:inherit}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 6%;background:#faf8f0}header strong{font-family:Georgia,serif;font-size:25px;letter-spacing:3px}header small{display:block;letter-spacing:3px;font-size:10px}nav{display:flex;gap:24px;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px}.hero{background:linear-gradient(120deg,#143f36,#2e6e60 60%,#799d88);min-height:54vh;color:white;display:grid;align-content:center;padding:70px 8%}.hero span{text-transform:uppercase;letter-spacing:4px;font-size:12px}.hero h1{font:normal clamp(48px,8vw,95px)/1.02 Georgia,serif;margin:20px 0}.hero p{max-width:500px;font-size:19px;margin:0 0 25px}.btn{display:inline-block;width:max-content;background:#e4c795;color:#183f38;border-radius:4px;padding:12px 24px;text-decoration:none;font-weight:600}main{max-width:1120px;margin:auto;padding:45px 24px}h2{font:normal 34px Georgia,serif;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:white;border:1px solid #e6e5dc;padding:22px;border-radius:9px}.card h3{margin:0 0 10px;font:normal 24px Georgia,serif}.card p{margin:0;color:#52655c}.card a{display:block;margin-top:15px;font-size:14px}footer{background:#183f38;color:white;text-align:center;padding:26px;font-size:13px}@media(max-width:600px){header{display:block;padding:18px 22px}nav{gap:16px;margin-top:15px}.hero{padding:55px 24px;min-height:50vh}main{padding:32px 18px}}</style></head>
-<body><header><div><strong>LA PINETA</strong><small>GUEST GUIDE</small></div><nav><a href="#casa">La casa</a><a href="#spiagge">Spiagge</a><a href="#ristoranti">Ristoranti</a><a href="#servizi">Servizi</a></nav></header><section class="hero"><span>Pula · Sud Sardegna</span><h1>Benvenuti<br>a La Pineta</h1><p>Dove il mare cristallino incontra la tranquillità della natura.</p><a class="btn" href="#guida">Scopri la guida</a></section><main id="guida"><h2>La tua guida al soggiorno</h2><div class="grid"><article class="card" id="casa"><h3>La casa</h3><p>Tour degli ambienti, check-in, check-out e istruzioni.</p></article><article class="card" id="spiagge"><h3>Le spiagge</h3><p>Nora, Chia e il litorale del Sud Sardegna.</p></article><article class="card" id="ristoranti"><h3>Dove mangiare</h3><p>Ristoranti, pizzerie e locali della zona.</p></article><article class="card" id="servizi"><h3>Servizi utili</h3><p>Wi-Fi, trasporti, parcheggi e informazioni per gli ospiti.</p></article><article class="card"><h3>Cosa visitare</h3><p>Esperienze, natura e luoghi di interesse.</p></article><article class="card"><h3>Contatti</h3><p>Informazioni e assistenza durante il soggiorno.</p></article></div></main><footer>La Pineta Guest Guide · Anteprima in sviluppo</footer></body></html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Pineta Guest Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#fff;color:#222}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{padding:40px;border-right:1px solid #eee;background:#fff;display:flex;flex-direction:column}
+.logo h1{font:700 38px "Cormorant Garamond",serif}
+.logo p{letter-spacing:3px;text-transform:uppercase}
+nav{margin-top:40px;display:flex;flex-direction:column;gap:12px}
+nav a{text-decoration:none;color:#444}
+.hero{position:relative;height:100vh;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:20px}
+.content h2{font:700 72px "Cormorant Garamond",serif;line-height:1}
+.content p{margin:20px 0;font-size:20px;max-width:650px}
+.btn{display:inline-block;padding:16px 34px;border:1px solid #fff;color:#fff;text-decoration:none;border-radius:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:30px;padding:80px}
+.card{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card img{width:100%;height:220px;object-fit:cover}
+.card div{padding:24px}
+footer{text-align:center;padding:50px;color:#777}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr}
+aside{border-right:none;border-bottom:1px solid #eee}
+.content h2{font-size:48px}
+aside{padding:24px}
+nav{margin-top:20px;flex-direction:row;flex-wrap:wrap;gap:14px}
+nav hr{width:100%;border:0;border-top:1px solid #eee}
+.cards{padding:30px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="logo"><h1>LA PINETA</h1><p>Guest Guide</p></div>
+<nav>
+<a href="#">IT</a><a href="#">EN</a><a href="#">FR</a><a href="#">DE</a>
+<hr>
+<a href="#">Home</a>
+<a href="#casa">La Casa</a>
+<a href="#spiagge">Spiagge</a>
+<a href="#ristoranti">Ristoranti</a>
+<hr>
+<a href="#wifi">Wi‑Fi</a>
+<a href="#maps">Maps</a>
+<a href="#contatti">WhatsApp</a>
+</nav>
+</aside>
+<main>
+<section class="hero">
+<img src="hero-nora.jpg" alt="Nora">
+<div class="overlay"></div>
+<div class="content">
+<div>Pula • Sud Sardegna</div>
+<h2>Benvenuti<br>a La Pineta</h2>
+<p>Dove il mare cristallino incontra la tranquillità della natura.</p>
+<a class="btn" href="#cards">Inizia il Tour</a>
+</div>
+</section>
+<section id="cards" class="cards">
+<article class="card" id="casa"><img src="https://picsum.photos/800/500?house"><div><h3>La Casa</h3><p>Scopri ambienti, servizi e comfort.</p></div></article>
+<article class="card" id="spiagge"><img src="https://picsum.photos/800/500?beach"><div><h3>Le Spiagge</h3><p>Le migliori spiagge del Sud Sardegna.</p></div></article>
+<article class="card" id="ristoranti"><img src="https://picsum.photos/800/500?food"><div><h3>Dove Mangiare</h3><p>I nostri ristoranti consigliati.</p></div></article>
+<article class="card" id="wifi"><div><h3>Wi‑Fi</h3><p>Informazioni da completare.</p></div></article>
+<article class="card" id="maps"><div><h3>Maps</h3><p>Mappe e itinerari da completare.</p></div></article>
+<article class="card" id="contatti"><div><h3>Contatti</h3><p>Recapiti da completare.</p></div></article>
+</section>
+<footer>© La Pineta Guest Guide · Prototipo v0.1</footer>
+</main>
+</div>
+</body>
+</html>
