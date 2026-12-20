@@ -1,144 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Pineta Guest Guide</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<title>Casa di Antonella · Guest Guide</title>
+<meta name="theme-color" content="#12283d">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,sans-serif;background:#fff;color:#222}
-.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-aside{padding:40px;border-right:1px solid #eee;background:#fff;display:flex;flex-direction:column}
-.logo h1{font:700 38px "Cormorant Garamond",serif}
-.logo p{letter-spacing:3px;text-transform:uppercase}
-nav{margin-top:40px;display:flex;flex-direction:column;gap:12px}
-nav a{text-decoration:none;color:#444}
-.hero{position:relative;height:100vh;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.overlay{position:absolute;inset:0;background:rgba(0,0,0,.28)}
-.content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:20px}
-.content h2{font:700 72px "Cormorant Garamond",serif;line-height:1}
-.content p{margin:20px 0;font-size:20px;max-width:650px}
-.btn{display:inline-block;padding:16px 34px;border:1px solid #fff;color:#fff;text-decoration:none;border-radius:40px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:30px;padding:80px}
-.card{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.card img{width:100%;height:220px;object-fit:cover}
-.card div{padding:24px}
-footer{text-align:center;padding:50px;color:#777}
-/* Persistent navigation on desktop; compact, touch-friendly drawer on phones. */
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-main{min-width:0}
-aside{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;align-self:start}
-nav a{display:block;min-height:44px;padding:10px 0}
-nav{gap:2px}
-nav hr{margin:8px 0;border:0;border-top:1px solid #e8e4de}
-.logo h1{font-size:34px}
-.mobile-header,.drawer-close,.menu-shade{display:none}
-.menu-toggle,.drawer-close{font:inherit;background:#fff;border:1px solid #e3e1dc;border-radius:8px;cursor:pointer;color:#222;min-width:48px;min-height:48px;padding:8px 12px}
-a:focus-visible,button:focus-visible{outline:2px solid #377f70;outline-offset:3px}
-.hero .content h2{text-shadow:0 2px 14px #0006}
-@media(max-width:900px){
-html{scroll-padding-top:84px}
-.layout{display:block}
-.mobile-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;background:#fff;border-bottom:1px solid #eee;min-height:70px;padding-top:max(9px,env(safe-area-inset-top))}
-.mobile-brand{text-decoration:none;color:#222;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:24px;line-height:1.04;letter-spacing:1px}
-.mobile-brand small{display:block;font:10px/1.5 Inter,sans-serif;letter-spacing:2px;color:#666;margin-top:3px}
-.menu-toggle{font-size:26px;line-height:1}
-aside{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100vh;height:100dvh;z-index:30;padding:24px;overflow:auto;transform:translateX(-105%);visibility:hidden;transition:transform .24s ease,visibility .24s;box-shadow:0 10px 40px #0003}
-body.menu-open aside{transform:translateX(0);visibility:visible}
-.drawer-close{display:block;align-self:flex-end;font-size:24px;line-height:1;margin-bottom:12px}
-.menu-shade{display:block;position:fixed;inset:0;background:#0006;z-index:20;visibility:hidden;opacity:0;border:0;transition:opacity .24s,visibility .24s}
-body.menu-open .menu-shade{visibility:visible;opacity:1}
-body.menu-open{overflow:hidden}
-nav{margin-top:24px;flex-direction:column;gap:2px}
-nav a{padding:10px 4px;min-height:44px}
-.hero{height:calc(100vh - 70px);height:calc(100svh - 70px);min-height:460px}
-.hero img{object-position:center}
-.content h2{font-size:clamp(42px,11vw,64px)}
-.content p{font-size:clamp(16px,4.4vw,20px);margin:18px 0}
-.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:12px 26px}
-.cards{padding:24px 18px;gap:18px}
-.card img{height:190px}
-footer{padding:30px 16px;font-size:13px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}aside,.menu-shade{transition:none}}
+:root{--ink:#15283e;--gold:#bd914b;--cream:#fcfaf6;--nav:#102439}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #e6b665;outline-offset:4px}svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.hero{position:relative;min-height:570px;min-height:clamp(570px,74svh,850px);display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(13,25,40,.72) 0%,rgba(13,25,40,.36) 53%,rgba(13,25,40,.06) 100%),linear-gradient(180deg,rgba(12,21,32,.32),transparent 25%,transparent 65%,rgba(12,21,32,.12)),url('hero-nora.jpg') center 53%/cover}
+header{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:20px clamp(20px,4vw,60px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}.brand svg{width:39px;height:39px}.brand strong{display:block;font:italic 25px/1.12 Georgia,serif}.brand small{display:block;font-size:10px;letter-spacing:2.4px;margin-top:3px}
+.topnav{display:flex;gap:26px;align-items:center}.topnav a{font-size:14px;text-decoration:none;font-weight:500;white-space:nowrap}.topnav a:hover{text-decoration:underline;text-underline-offset:5px}.home-link{display:flex;gap:8px;align-items:center;border:1px solid #ffffffbd;border-radius:6px;padding:9px 16px}.home-link svg{width:18px;height:18px}
+.menu-toggle{display:none;border:1px solid #ffffffaf;background:#12283d45;color:#fff;border-radius:7px;padding:8px;width:46px;height:46px;align-items:center;justify-content:center}
+.welcome{padding:125px clamp(24px,7vw,125px) 65px;max-width:1000px}.welcome .intro{font:clamp(26px,3vw,40px)/1.2 Georgia,serif;margin:0 0 6px}.welcome h1{font:normal clamp(44px,6.1vw,88px)/1.06 Georgia,serif;margin:0 0 18px;letter-spacing:-.03em}.location{letter-spacing:.25em;font-size:clamp(12px,1.5vw,19px);margin:0;display:inline-block;padding:8px 0;border-top:1px solid #d6b77c80}.tagline{font:italic clamp(24px,3vw,38px)/1.3 Georgia,serif;color:#f1d197;margin:17px 0 24px}.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 22px;background:#c89e59;color:#17283b;text-decoration:none;font-weight:650;border-radius:7px;min-height:51px;box-shadow:0 4px 20px #0002}.cta:hover{background:#e2bb79}
+.guide{background:#fff;text-align:center;padding:26px clamp(12px,3.8vw,60px) 30px}.guide h2{font:normal clamp(23px,3vw,34px)/1.2 Georgia,serif;margin:0 0 6px}.ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:6px 0 17px}.ornament:before,.ornament:after{content:"";width:20px;height:1px;background:var(--gold)}.ornament svg{width:24px;height:18px}.tiles{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:0 auto;max-width:1450px}.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:88px;padding:8px 3px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);font-size:13px;font-weight:550;line-height:1.25;text-decoration:none}.tile svg{color:var(--gold);width:38px;height:38px;stroke-width:1.45}.tile:hover,.tile:focus-visible{background:#f9f4e9;border-color:#ebe0ca}.tile[aria-current="true"]{background:#f9f4e9;border-color:#d6b878}
+.detail{max-width:850px;margin:0 auto;padding:32px 22px 40px}.detail[hidden]{display:none}.detail h2{font:normal 32px Georgia,serif;margin:0 0 12px}.detail p{margin:0 0 12px;color:#465464}.detail ul{padding-left:22px}.detail button{border:1px solid #aeb8bf;background:transparent;border-radius:6px;color:var(--ink);padding:10px 15px;margin-top:10px}.detail .map-link{display:inline-block;background:var(--nav);color:white;text-decoration:none;padding:10px 14px;border-radius:6px}
+footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 30px;padding:18px 22px;background:var(--nav);color:#e5e9ef;font-size:13px;text-align:center}footer span{display:inline-flex;gap:8px;align-items:center}footer svg{width:17px;height:17px}footer .copy{color:#bac4ce}.lang{border-left:1px solid #ffffff40;border-right:1px solid #ffffff40;padding:0 22px}
+@media(max-width:1050px){.topnav{gap:16px}.tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.tile{min-height:86px}.hero{min-height:570px;min-height:67svh}}
+@media(max-width:760px){header{padding:15px 18px}.brand strong{font-size:23px}.brand small{font-size:9px}.brand svg{width:34px;height:34px}.menu-toggle{display:flex}.topnav{display:none;position:absolute;right:16px;left:16px;top:76px;background:var(--nav);border:1px solid #ffffff30;box-shadow:0 12px 35px #0004;border-radius:10px;padding:10px;flex-direction:column;align-items:stretch;gap:0}.topnav.open{display:flex}.topnav a{min-height:46px;padding:12px 14px}.topnav .home-link{margin-top:5px;align-items:center}.hero{min-height:520px;min-height:64svh;background-position:60% center;background-image:linear-gradient(90deg,#0d1928b8,#0d192850),url('hero-nora.jpg')}.welcome{padding:110px 24px 42px}.welcome h1{max-width:560px;font-size:clamp(41px,10vw,62px)}.tagline{margin:15px 0 24px}.guide{padding:23px 10px 22px}.guide h2{font-size:24px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tile{min-height:86px;font-size:12px;padding:6px 2px;gap:6px}.tile svg{width:33px;height:33px}.lang{border:0;padding:0}.detail{padding:24px 20px}footer{gap:8px 18px;padding:16px 10px}footer .copy{width:100%;justify-content:center}}
+@media(max-width:350px){.brand strong{font-size:20px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
-<header class="mobile-header">
-<a class="mobile-brand" href="#">LA PINETA<small>GUEST GUIDE</small></a>
-<button class="menu-toggle" type="button" aria-label="Apri menu" aria-controls="navigation" aria-expanded="false">☰</button>
-</header>
-<button class="menu-shade" type="button" aria-label="Chiudi menu" tabindex="-1"></button>
-<div class="layout">
-<aside id="navigation" aria-label="Menu della guida">
-<button class="drawer-close" type="button" aria-label="Chiudi menu">×</button>
-<div class="logo"><h1>LA PINETA</h1><p>Guest Guide</p></div>
-<nav>
-<a href="#">IT</a><a href="#">EN</a><a href="#">FR</a><a href="#">DE</a>
-<hr>
-<a href="#">Home</a>
-<a href="#casa">La Casa</a>
-<a href="#spiagge">Spiagge</a>
-<a href="#ristoranti">Ristoranti</a>
-<hr>
-<a href="#wifi">Wi‑Fi</a>
-<a href="#maps">Maps</a>
-<a href="#contatti">WhatsApp</a>
-</nav>
-</aside>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h5v-6h4v6h5V9M17 6V3h3v6"/></symbol>
+<symbol id="i-beach" viewBox="0 0 24 24"><path d="M2 10a10 10 0 0 1 19 1L2 10Zm9 0-3 10m2-18c-2 2-3 5-3 8m5-8c3 2 4 5 4 8M2 18c2-3 4 3 6 0s4 3 6 0 4 3 7 0M2 22c2-3 4 3 6 0s4 3 6 0 4 3 7 0"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M4 3v7c0 3 6 3 6 0V3M7 3v19M17 3c-3 3-4 7-4 11h5v8M18 3v11"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v15H3z"/><circle cx="12" cy="13" r="4.3"/><path d="M18 9h1"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h12l2-10H6M8 16l-1 3h13"/><circle cx="9" cy="22" r="1"/><circle cx="19" cy="22" r="1"/></symbol>
+<symbol id="i-emergency" viewBox="0 0 24 24"><path d="M2 5h14v14H2zM16 9h4l3 5v5h-7M17 10v4h5M8 8v7m-3-3.5h6"/><circle cx="6" cy="19" r="2" fill="white"/><circle cx="19" cy="19" r="2" fill="white"/></symbol>
+<symbol id="i-parking" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M9 18V6h4a4 4 0 0 1 0 8H9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.7"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 7a16 16 0 0 1 20 0M5 11a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r=".65" fill="currentColor"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M4 3 8 2l4 5-3 3a15 15 0 0 0 5 5l3-3 5 4-1 4c-1 3-7 1-13-5S1 4 4 3Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 6c4-5 6 5 10 0s6 5 10 0M2 12c4-5 6 5 10 0s6 5 10 0M2 18c4-5 6 5 10 0s6 5 10 0"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 6 7 0 12 7c5-7 14-1 9 5Z"/></symbol>
+</defs></svg>
 <main>
-<section class="hero">
-<img src="hero-nora.jpg" alt="Nora">
-<div class="overlay"></div>
-<div class="content">
-<div>Pula • Sud Sardegna</div>
-<h2>Benvenuti<br>a La Pineta</h2>
-<p>Dove il mare cristallino incontra la tranquillità della natura.</p>
-<a class="btn" href="#cards">Inizia il Tour</a>
-</div>
+<section class="hero" aria-labelledby="titolo">
+<header>
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-house"/></svg><span><strong>Casa di Antonella</strong><small>PULA · SUD SARDEGNA</small></span></a>
+<button class="menu-toggle" type="button" aria-label="Apri menu" aria-controls="topnav" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+<nav id="topnav" class="topnav" aria-label="Navigazione principale"><a href="#casa" data-open="casa">La Casa</a><a href="#guida">Guida</a><a href="#wifi" data-open="wifi">Servizi</a><a href="#spiagge" data-open="spiagge">Dintorni</a><a href="#contatti" data-open="contatti">Contatti</a><a class="home-link" href="#top"><svg aria-hidden="true"><use href="#i-house"/></svg>Home</a></nav>
+</header>
+<div class="welcome"><p class="intro">Benvenuti a</p><h1 id="titolo">Casa di Antonella</h1><p class="location">PULA · SUD SARDEGNA</p><p class="tagline">La tua vacanza inizia qui.</p><a class="cta" href="#guida"><span aria-hidden="true">❯</span> Scopri la Guest Guide</a></div>
 </section>
-<section id="cards" class="cards">
-<article class="card" id="casa"><img alt="" loading="lazy" src="https://picsum.photos/800/500?house"><div><h3>La Casa</h3><p>Scopri ambienti, servizi e comfort.</p></div></article>
-<article class="card" id="spiagge"><img alt="" loading="lazy" src="https://picsum.photos/800/500?beach"><div><h3>Le Spiagge</h3><p>Le migliori spiagge del Sud Sardegna.</p></div></article>
-<article class="card" id="ristoranti"><img alt="" loading="lazy" src="https://picsum.photos/800/500?food"><div><h3>Dove Mangiare</h3><p>I nostri ristoranti consigliati.</p></div></article>
-<article class="card" id="wifi"><div><h3>Wi‑Fi</h3><p>Informazioni da completare.</p></div></article>
-<article class="card" id="maps"><div><h3>Maps</h3><p>Mappe e itinerari da completare.</p></div></article>
-<article class="card" id="contatti"><div><h3>Contatti</h3><p>Recapiti da completare.</p></div></article>
-</section>
-<footer>© La Pineta Guest Guide · Prototipo v0.2</footer>
+<section class="guide" id="guida" aria-labelledby="guide-title"><h2 id="guide-title">Cosa trovi nella tua Guest Guide</h2><div class="ornament" aria-hidden="true"><svg><use href="#i-wave"/></svg></div>
+<nav class="tiles" aria-label="Sezioni della guida">
+<a class="tile" href="#casa" data-open="casa"><svg aria-hidden="true"><use href="#i-house"/></svg>La Casa</a>
+<a class="tile" href="#spiagge" data-open="spiagge"><svg aria-hidden="true"><use href="#i-beach"/></svg>Spiagge</a>
+<a class="tile" href="#ristoranti" data-open="ristoranti"><svg aria-hidden="true"><use href="#i-food"/></svg>Ristoranti</a>
+<a class="tile" href="#esperienze" data-open="esperienze"><svg aria-hidden="true"><use href="#i-camera"/></svg>Esperienze</a>
+<a class="tile" href="#supermercati" data-open="supermercati"><svg aria-hidden="true"><use href="#i-cart"/></svg>Supermercati</a>
+<a class="tile" href="#emergenze" data-open="emergenze"><svg aria-hidden="true"><use href="#i-emergency"/></svg>Emergenze</a>
+<a class="tile" href="#parcheggi" data-open="parcheggi"><svg aria-hidden="true"><use href="#i-parking"/></svg>Parcheggi</a>
+<a class="tile" href="#mappa" data-open="mappa"><svg aria-hidden="true"><use href="#i-pin"/></svg>Mappa</a>
+<a class="tile" href="#wifi" data-open="wifi"><svg aria-hidden="true"><use href="#i-wifi"/></svg>WiFi</a>
+<a class="tile" href="#contatti" data-open="contatti"><svg aria-hidden="true"><use href="#i-phone"/></svg>Contatti</a>
+</nav></section>
+<section id="detail" class="detail" hidden aria-live="polite" tabindex="-1"><h2 id="detail-title"></h2><div id="detail-content"></div><button id="back" type="button">Torna alla guida</button></section>
 </main>
-</div>
+<footer><span><svg aria-hidden="true"><use href="#i-heart"/></svg>Goditi il tuo soggiorno a Casa di Antonella</span><span class="lang">🇮🇹 IT</span><span class="copy">© Casa di Antonella</span></footer>
 <script>
-(() => {
-const toggle=document.querySelector('.menu-toggle'), close=document.querySelector('.drawer-close'), shade=document.querySelector('.menu-shade'), drawer=document.getElementById('navigation');
-const mobile=matchMedia('(max-width:900px)');
-function setMenu(open, restore=true){
-  if(open&&!mobile.matches)return;
-  document.body.classList.toggle('menu-open',open);
-  toggle.setAttribute('aria-expanded',String(open));
-  toggle.setAttribute('aria-label',open?'Chiudi menu':'Apri menu');
-  if(open)close.focus();
-  else if(restore&&mobile.matches)toggle.focus({preventScroll:true});
-}
-toggle.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
-close.addEventListener('click',()=>setMenu(false));
-shade.addEventListener('click',()=>setMenu(false));
-drawer.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)setMenu(false,false)}));
-document.addEventListener('keydown',e=>{
- if(!document.body.classList.contains('menu-open'))return;
- if(e.key==='Escape'){setMenu(false);return}
- if(e.key==='Tab'){
-   const list=[...drawer.querySelectorAll('button,a[href]')],first=list[0],last=list[list.length-1];
-   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
- }
-});
-mobile.addEventListener('change',()=>setMenu(false,false));
-})();
+const data={
+casa:['La Casa','<p>Le informazioni sul soggiorno e le istruzioni della casa saranno aggiunte qui.</p>'],
+spiagge:['Spiagge','<ul><li>Nora</li><li>Chia</li><li>Tuerredda</li></ul>'],
+ristoranti:['Ristoranti','<p>Le informazioni sui ristoranti consigliati saranno aggiunte qui.</p>'],
+esperienze:['Esperienze','<p>Le esperienze e i luoghi da visitare saranno aggiunti qui.</p>'],
+supermercati:['Supermercati','<p>Le informazioni sui supermercati saranno aggiunte qui.</p>'],
+emergenze:['Emergenze','<p>In caso di emergenza chiama il 112.</p>'],
+parcheggi:['Parcheggi','<p>Le indicazioni sui parcheggi saranno aggiunte qui.</p>'],
+mappa:['Mappa','<p>Esplora Pula e i dintorni sulla mappa.</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pula+Sardegna" target="_blank" rel="noopener noreferrer">Apri la mappa di Pula</a>'],
+wifi:['WiFi','<p>Le informazioni di accesso saranno fornite direttamente agli ospiti.</p>'],
+contatti:['Contatti','<p>I recapiti saranno aggiunti qui.</p>']};
+const detail=document.querySelector('#detail'),nav=document.querySelector('#topnav'),toggle=document.querySelector('.menu-toggle');
+function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Apri menu')}
+toggle.addEventListener('click',()=>{if(nav.classList.toggle('open')){toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Chiudi menu')}else closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();toggle.focus()}});
+function showSection(scroll){let key=location.hash.slice(1);const item=data[key];detail.hidden=!item;document.querySelectorAll('.tile').forEach(t=>{if(t.dataset.open===key)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});if(item){document.querySelector('#detail-title').textContent=item[0];document.querySelector('#detail-content').innerHTML=item[1];if(scroll)requestAnimationFrame(()=>detail.scrollIntoView({block:'start'}))}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{closeMenu();if(a.dataset.open&&a.hash===location.hash)showSection(true)}));
+window.addEventListener('hashchange',()=>showSection(true));showSection(true);
+document.querySelector('#back').addEventListener('click',()=>{location.hash='guida';document.querySelector('#guida').scrollIntoView()});
 </script>
-</body>
-</html>
+</body></html>
