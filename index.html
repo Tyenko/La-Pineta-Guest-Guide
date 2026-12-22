@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="guide-revision" content="26">
+<meta name="guide-revision" content="27">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Pineta · Guest Guide</title>
 <meta name="theme-color" content="#12283d">
@@ -182,6 +182,16 @@ footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap
 .emergency-heading .pharmacy-cross{color:#16853b;font-family:Arial,sans-serif;font-style:normal;font-weight:700;font-size:23px;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px}
 .guest-equipment{margin:18px 0 0;padding:16px 20px;border:1px solid #e6decb;border-radius:12px;background:#fcfaf6}.guest-equipment h3{margin:0 0 10px;color:#98783e;font:normal 23px/1.2 Georgia,serif}.guest-equipment .rule-row{padding:10px 0;border-bottom:1px solid #e6decb}.guest-equipment .rule-row:last-child{border-bottom:0;padding-bottom:0}
 .emergency-heading .first-aid-kit-icon{width:26px;height:26px;flex:0 0 26px;color:#16853b;display:block}
+
+/* Mobile navigation: keep Home reachable and hide the language control while open. */
+@media (max-width:900px){
+  .hero:has(.topnav.open){z-index:20}
+  .hero:has(.topnav.open) header{z-index:8}
+  .hero:has(.topnav.open) .language-selector{visibility:hidden;pointer-events:none}
+  .hero .topnav.open{position:fixed;top:76px;right:16px;left:16px;bottom:auto;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px - env(safe-area-inset-bottom, 0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;align-items:stretch}
+  .hero .topnav.open a{flex-shrink:0}
+  body:has(.topnav.open){overflow:hidden}
+}
 </style>
 </head>
 <body id="top">
@@ -334,7 +344,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.language-selector')
 
 const detail=document.querySelector('#detail'),nav=document.querySelector('#topnav'),toggle=document.querySelector('.menu-toggle');
 function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label',tr().open)}
-toggle.addEventListener('click',()=>{if(nav.classList.toggle('open')){toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label',tr().close)}else closeMenu()});
+toggle.addEventListener('click',()=>{if(nav.classList.toggle('open')){closeLanguages();toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label',tr().close)}else closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!languageOptions.hidden){closeLanguages(true);return;}if(nav.classList.contains('open')){closeMenu();toggle.focus()}}});
 function showSection(scroll){if(houseGalleryCleanup)houseGalleryCleanup();let key=location.hash.slice(1);const item=data[key];detail.hidden=!item;document.querySelectorAll('.tile').forEach(t=>{if(t.dataset.open===key)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});if(item){document.querySelector('#detail-title').textContent=item[0];document.querySelector('#detail-content').innerHTML=item[1];translateDetail(key);if(key==="casa")setupHouseGallery();if(scroll)requestAnimationFrame(()=>detail.scrollIntoView({block:'start'}))}}
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{closeMenu();if(a.dataset.open&&a.hash===location.hash)showSection(true)}));
