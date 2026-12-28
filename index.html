@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="guide-revision" content="41">
+<meta name="guide-revision" content="42">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Pineta · Guest Guide</title>
 <meta name="theme-color" content="#12283d">
@@ -199,6 +199,15 @@ footer .copy{gap:8px;white-space:nowrap;align-items:center}footer .copy .footer-
 
 .waste-guide{max-width:760px;margin:auto}.waste-guide>p{margin:0 0 .75rem;line-height:1.55}.waste-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;margin:16px 0 20px}.waste-legend-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.94rem}.waste-bin{color:var(--muted,#52616b);font-size:.87rem}.waste-dot{width:12px;height:12px;border-radius:50%;flex:none}.waste-dot.organic,.waste-badge.organic{background:#705048;color:white}.waste-dot.paper,.waste-badge.paper{background:#085489;color:white}.waste-dot.glass,.waste-badge.glass{background:#56672d;color:white}.waste-dot.plastic,.waste-badge.plastic{background:#f1d73e;color:#29240d}.waste-dot.residual,.waste-badge.residual{background:#727578;color:white}.waste-season{margin:14px 0 4px;font-size:1.3rem}.waste-label{font-size:.85rem;color:#59646b}.waste-week{border:1px solid #dfe1d6;border-radius:10px;overflow:hidden}.waste-day{display:grid;grid-template-columns:minmax(85px,1fr) minmax(0,2fr);align-items:center;padding:8px 11px;gap:8px;background:#eef2ee;border-bottom:1px solid #fff}.waste-day:nth-child(even){background:#f7f8f4}.waste-day:last-child{border-bottom:0}.waste-pickups{display:flex;flex-wrap:wrap;gap:5px}.waste-badge{display:inline-flex;font-weight:650;font-size:.9rem;line-height:1.25;padding:5px 8px;border-radius:5px;max-width:100%;overflow-wrap:anywhere}.waste-none{color:#59646b;font-size:.9rem}.waste-calendar-link{margin-top:16px;display:inline-flex}.waste-guide .waste-label{margin-bottom:6px}@media(max-width:520px){.waste-legend{grid-template-columns:1fr;gap:8px}.waste-day{grid-template-columns:86px minmax(0,1fr);padding:7px 8px}.waste-badge{font-size:.83rem;padding:5px 6px}}
 .waste-dot{width:28px;height:28px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center}.waste-icon{width:20px;height:20px;flex:none;display:block}.waste-badge{align-items:center;gap:6px;min-height:30px}.waste-badge .waste-icon{width:19px;height:19px}.waste-dot.organic,.waste-badge.organic{--waste-bg:#705048}.waste-dot.residual,.waste-badge.residual{--waste-bg:#727578}.waste-legend-row{display:grid;grid-template-columns:28px auto 1fr;gap:7px;align-items:center}.waste-bin{min-width:0;overflow-wrap:anywhere}@media(max-width:520px){.waste-legend-row{grid-template-columns:28px minmax(0,auto) minmax(0,1fr)}.waste-badge{gap:4px}.waste-badge .waste-icon{width:17px;height:17px}}
+
+/* Emergency map buttons stay in the top-right corner, with text space reserved on mobile. */
+.detail .emergency-box:has(.emergency-map){position:relative}
+.detail .emergency-box:has(.emergency-map) .emergency-heading{padding-right:60px;flex-wrap:nowrap;align-items:flex-start;min-height:23px}
+.detail .emergency-box:has(.emergency-map) .emergency-heading>span{flex-shrink:0}
+.detail .emergency-box:has(.emergency-map) .emergency-heading strong{min-width:0;overflow-wrap:break-word}
+.detail .emergency-box:has(.emergency-map) .emergency-heading+p{padding-right:60px;min-height:22px}
+.detail .emergency-box .emergency-map{position:absolute;top:17px;right:18px;margin:0;z-index:1}
+@media(max-width:400px){.detail .emergency-box .emergency-map{top:14px;right:14px}.detail .emergency-box:has(.emergency-map) .emergency-heading,.detail .emergency-box:has(.emergency-map) .emergency-heading+p{padding-right:54px}}
 </style>
 </head>
 <body id="top">
