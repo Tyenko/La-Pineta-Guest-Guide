@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="guide-revision" content="99">
+<meta name="guide-revision" content="100">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Pineta · Guest Guide</title>
 <meta name="description" content="La Pineta · Guest Guide. La guida per il tuo soggiorno a Pula, disponibile anche offline.">
@@ -557,7 +557,7 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
  });
  shareOptions.addEventListener('click',e=>{const button=e.target.closest('[data-share-lang]');if(button)selectShareLang(button.dataset.shareLang);});
  byId('share-language-confirm').addEventListener('click',async ()=>{
-  const url='https://tyenko.github.io/La-Pineta-Guest-Guide/'+shareKind+'-'+selectedShareLang+'.html?v=99';
+  const url='https://tyenko.github.io/La-Pineta-Guest-Guide/'+shareKind+'-'+selectedShareLang+'.html?v=100';
   closeShare();
   if(typeof navigator.share==='function'){try{await navigator.share({url});return;}catch(e){if(e.name==='AbortError')return;}}
   try{await navigator.clipboard.writeText(url);if(shareFeedback)shareFeedback.textContent=extraText()[5];}catch{window.prompt(extraText()[4],url);}
@@ -600,8 +600,8 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
   const keys=['index.html','manifest.webmanifest','app-icon-192.png','app-icon-512.png','favicon.ico?v=88','apple-touch-icon.png?v=88','favicon-32.png','posizione.html','la-pineta-biglietto.png','la-pineta-posizione.png','la-pineta-guida.png','guida-it.html','posizione-it.html','manifest-it.webmanifest','la-pineta-posizione-en.png','la-pineta-guida-en.png','guida-en.html','posizione-en.html','manifest-en.webmanifest','la-pineta-posizione-de.png','la-pineta-guida-de.png','guida-de.html','posizione-de.html','manifest-de.webmanifest','la-pineta-posizione-fr.png','la-pineta-guida-fr.png','guida-fr.html','posizione-fr.html','manifest-fr.webmanifest','la-pineta-posizione-es.png','la-pineta-guida-es.png','guida-es.html','posizione-es.html','manifest-es.webmanifest','la-pineta-posizione-pl.png','la-pineta-guida-pl.png','guida-pl.html','posizione-pl.html','manifest-pl.webmanifest'];
   const deadline=Date.now()+90000;
   while(Date.now()<deadline){
-   if((await caches.keys()).includes('la-pineta-guide-v99')){
-    const c=await caches.open('la-pineta-guide-v99');
+   if((await caches.keys()).includes('la-pineta-guide-v100')){
+    const c=await caches.open('la-pineta-guide-v100');
     const cached=await Promise.all(keys.map(path=>c.match(new URL(path,reg.scope).href)));
     if(cached.every(Boolean)&&reg.active?.state==='activated'&&!reg.installing&&!reg.waiting){state=4;break;}
    }
