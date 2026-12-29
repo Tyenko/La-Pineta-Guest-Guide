@@ -1,6 +1,6 @@
-const CACHE = 'la-pineta-guide-v94';
+const CACHE = 'la-pineta-guide-v95';
 const url = path => new URL(path, self.registration.scope).href;
-const FILES = ['index.html','manifest.webmanifest','app-icon-192.png','app-icon-512.png','favicon.ico?v=88','apple-touch-icon.png?v=88','favicon-32.png','posizione.html','la-pineta-biglietto.png'];
+const FILES = ['index.html','manifest.webmanifest','app-icon-192.png','app-icon-512.png','favicon.ico?v=88','apple-touch-icon.png?v=88','favicon-32.png','posizione.html','la-pineta-biglietto.png','la-pineta-posizione.png','la-pineta-guida.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
