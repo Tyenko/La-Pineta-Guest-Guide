@@ -137,12 +137,12 @@ footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap
 .hero .welcome{padding-top:12px;padding-bottom:72px}
 .language-selector{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);z-index:6}
 .language-trigger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:94px;min-height:44px;padding:7px 10px;background:transparent;color:#ffe7a2;border:0;border-radius:6px;cursor:pointer;text-shadow:0 1px 3px #142c3d;font:600 12px/1 system-ui,sans-serif;letter-spacing:1.6px}
-.language-trigger .flag,.language-selector .language-button .flag{display:block;width:36px;height:22px;flex:none;box-shadow:0 0 0 1px #ffffff90}
+.language-trigger .flag,.language-selector .language-button .flag{display:block;width:72px;height:7.5px;flex:none;box-shadow:0 0 0 1px #ffffff90}
 .language-trigger:hover,.language-trigger:focus-visible{outline:2px solid #ffe7a2;outline-offset:1px}
 .language-selector .language-bar{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:229px;padding:7px;border:1px solid #ead4a6;border-radius:9px;background:#18384bf5;box-shadow:0 6px 25px #10283866;margin:0}
 .language-selector .language-bar{max-height:min(340px,calc(100svh - 90px));overflow-y:auto;overscroll-behavior:contain}
 .language-selector .language-bar[hidden]{display:none}
-.language-selector .language-button{display:grid;grid-template-columns:36px 24px 1fr;gap:9px;min-height:44px;padding:8px;align-items:center;justify-items:start;text-align:left;font-size:12px}
+.language-selector .language-button{display:grid;grid-template-columns:72px 24px 1fr;gap:9px;min-height:44px;padding:8px;align-items:center;justify-items:start;text-align:left;font-size:12px}
 .language-selector .language-name{font-weight:400;letter-spacing:0;font-size:13px}
 @media(min-width:761px){.hero .welcome{padding-top:12px;padding-bottom:72px}}
 @media(max-width:900px){.hero header{justify-content:flex-end;padding:15px 18px}.hero .menu-toggle{order:0}}
@@ -600,8 +600,8 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
   const keys=['index.html','manifest.webmanifest','app-icon-192.png','app-icon-512.png','favicon.ico?v=88','apple-touch-icon.png?v=88','favicon-32.png','posizione.html','la-pineta-biglietto.png','la-pineta-posizione.png','la-pineta-guida.png','guida-it.html','posizione-it.html','manifest-it.webmanifest','la-pineta-posizione-en.png','la-pineta-guida-en.png','guida-en.html','posizione-en.html','manifest-en.webmanifest','la-pineta-posizione-de.png','la-pineta-guida-de.png','guida-de.html','posizione-de.html','manifest-de.webmanifest','la-pineta-posizione-fr.png','la-pineta-guida-fr.png','guida-fr.html','posizione-fr.html','manifest-fr.webmanifest','la-pineta-posizione-es.png','la-pineta-guida-es.png','guida-es.html','posizione-es.html','manifest-es.webmanifest','la-pineta-posizione-pl.png','la-pineta-guida-pl.png','guida-pl.html','posizione-pl.html','manifest-pl.webmanifest'];
   const deadline=Date.now()+90000;
   while(Date.now()<deadline){
-   if((await caches.keys()).includes('la-pineta-guide-v97')){
-    const c=await caches.open('la-pineta-guide-v97');
+   if((await caches.keys()).includes('la-pineta-guide-v98')){
+    const c=await caches.open('la-pineta-guide-v98');
     const cached=await Promise.all(keys.map(path=>c.match(new URL(path,reg.scope).href)));
     if(cached.every(Boolean)&&reg.active?.state==='activated'&&!reg.installing&&!reg.waiting){state=4;break;}
    }
