@@ -1,4 +1,4 @@
-const CACHE = 'la-pineta-guide-v96';
+const CACHE = 'la-pineta-guide-v97';
 const url = path => new URL(path, self.registration.scope).href;
 const FILES = ['index.html','manifest.webmanifest','app-icon-192.png','app-icon-512.png','favicon.ico?v=88','apple-touch-icon.png?v=88','favicon-32.png','posizione.html','la-pineta-biglietto.png','la-pineta-posizione.png','la-pineta-guida.png','guida-it.html','posizione-it.html','manifest-it.webmanifest','la-pineta-posizione-en.png','la-pineta-guida-en.png','guida-en.html','posizione-en.html','manifest-en.webmanifest','la-pineta-posizione-de.png','la-pineta-guida-de.png','guida-de.html','posizione-de.html','manifest-de.webmanifest','la-pineta-posizione-fr.png','la-pineta-guida-fr.png','guida-fr.html','posizione-fr.html','manifest-fr.webmanifest','la-pineta-posizione-es.png','la-pineta-guida-es.png','guida-es.html','posizione-es.html','manifest-es.webmanifest','la-pineta-posizione-pl.png','la-pineta-guida-pl.png','guida-pl.html','posizione-pl.html','manifest-pl.webmanifest'];
 self.addEventListener('install', event => {
