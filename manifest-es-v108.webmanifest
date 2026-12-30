@@ -1,0 +1,26 @@
+{
+  "id": "./prova-parallax-v108.html",
+  "name": "La Pineta · Guest Guide",
+  "short_name": "La Pineta",
+  "lang": "es",
+  "description": "Guida ospiti di Casa Vacanze La Pineta, Pula.",
+  "start_url": "./prova-parallax-v108.html?appLang=es",
+  "scope": "./prova-parallax-v108.html",
+  "display": "standalone",
+  "background_color": "#fcfaf6",
+  "theme_color": "#12283d",
+  "icons": [
+    {
+      "src": "app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
