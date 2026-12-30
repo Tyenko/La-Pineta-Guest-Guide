@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta http-equiv="Cache-Control" content="no-store">
-<title>La Pineta · Area gestori — Prova 2</title>
+<title>La Pineta · Area gestori — Prova 3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142637;background:#f8f6f1;font:16px/1.5 system-ui,sans-serif}
 header{background:#142637;color:#f8e1a4;padding:22px max(20px,calc((100% - 760px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}header strong{font:italic 35px Georgia,serif;white-space:nowrap}header span{font-size:14px;color:#fff4da;text-align:right}
@@ -19,7 +19,7 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 </style>
 </head>
 <body>
-<header><strong>La Pineta</strong><span>Area gestori<br>Prova 2</span></header>
+<header><strong>La Pineta</strong><span>Area gestori<br>Prova 3</span></header>
 <main>
 <h1>Utenze e contatori</h1>
 <p class="notice">Prova pubblica temporanea, non autenticata. Il POD e le immagini selezionate restano nella pagina del tuo dispositivo finché non scegli di condividerli. Nessun dato o foto della struttura è pubblicato qui. Usa foto di prova e cancella i dati al termine.</p>
@@ -96,10 +96,9 @@ function legacyCopy(s,field){
  if(!field)w.remove();return ok;
 }
 async function copyText(s,field){
- // Try synchronous selection/copy during the tap; then the secure clipboard API.
- if(legacyCopy(s,field))return true;
+ // Prefer the actual clipboard API; retain selection/legacy fallback for older browsers.
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s);return true;}}catch{}
- return false;
+ return legacyCopy(s,field);
 }
 selectPod.addEventListener('click',()=>{
  if(!requirePod())return;selectCurrent();status.classList.remove('error');status.textContent='POD selezionato. Tieni premuto sul codice e scegli Copia.';
