@@ -2,10 +2,10 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="guide-revision" content="113-parallax-pwa">
+<meta name="guide-revision" content="114-parallax-pwa">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Pineta · Guest Guide — V113</title>
+<title>La Pineta · Guest Guide — V114</title>
 <meta name="description" content="La Pineta · Guest Guide. La guida per il tuo soggiorno a Pula, disponibile anche offline.">
 <link rel="canonical" href="https://tyenko.github.io/La-Pineta-Guest-Guide/guida/">
 <meta property="og:type" content="website">
@@ -267,6 +267,18 @@ footer .copy{gap:8px;white-space:nowrap;align-items:center}footer .copy .footer-
 .experience-site-row>.local-map-link{flex:0 0 44px;margin-left:auto}
 .experience-grid .rent-links{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:8px}
 .experience-grid .rent-links .rent-call{margin-top:3px}
+/* V114: equal desktop experience cards, aligned website/Maps footer.
+   The original stacked touch layout is unchanged. */
+@media(min-width:601px) and (hover:hover) and (pointer:fine){
+ .experience-grid{grid-auto-rows:1fr}
+ .experience-grid .experience-place{flex-wrap:nowrap}
+ .experience-grid .experience-place>.experience-photo{flex:0 0 auto}
+ .experience-grid .experience-place>.local-place-info{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+ .experience-grid .local-place-info>.experience-site-row{margin-top:auto;padding-top:10px;flex-shrink:0;min-height:54px}
+ .experience-grid .local-place-info>.rent-links{margin-top:auto;padding-top:10px;flex-shrink:0}
+ .experience-grid .rent-links>.rent-call{order:-1}
+}
+
 
 .breakfast-list>.local-place{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
 .breakfast-list>.local-place>.local-place-action{width:auto;align-self:center;justify-self:end;align-items:center;justify-content:flex-end}
@@ -330,7 +342,7 @@ footer .copy{gap:8px;white-space:nowrap;align-items:center}footer .copy .footer-
 .share-language-option:hover{background:#f1e7d0}
 #share-language-cancel{display:block;margin:0;min-height:44px;background:transparent;border:0;color:#80602d;font-weight:600;padding:8px 12px}
 </style><style id="pineta-cover-reveal">
-/* V113: native sticky positioning without JS scroll events or scaled/blurred photo layers. */
+/* V114: native sticky positioning without JS scroll events or scaled/blurred photo layers. */
 .pineta-cover-track { --hold: 280px; --hold: clamp(220px, 42svh, 380px); position:relative; margin-bottom:calc(-1 * var(--hold)); z-index:0; }
 .pineta-cover-track::after { content:""; display:block; height:var(--hold); pointer-events:none; }
 .pineta-cover-track > .hero { position:-webkit-sticky; position:sticky; top:0; }
@@ -432,7 +444,7 @@ Vi auguriamo un soggiorno piacevole e rilassante.</p></section>
 <details id="offline-details"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3M10 19h4"/></svg><span id="offline-title">Installa la guida sul telefono</span></summary>
 <p id="offline-instructions"></p><button id="offline-install" type="button" hidden>Installa La Pineta</button></details>
 <p class="offline-state" id="offline-status" role="status" aria-live="polite"></p></aside>
-<footer><span><svg aria-hidden="true"><use href="#i-heart"/></svg>Goditi il tuo soggiorno a La Pineta</span><span class="lang" id="footer-language">IT</span><span class="copy"><span class="footer-logo" aria-hidden="true"></span><span class="footer-copyright">© La Pineta 2025</span></span></footer><small class="pineta-trial-version">Versione 113</small>
+<footer><span><svg aria-hidden="true"><use href="#i-heart"/></svg>Goditi il tuo soggiorno a La Pineta</span><span class="lang" id="footer-language">IT</span><span class="copy"><span class="footer-logo" aria-hidden="true"></span><span class="footer-copyright">© La Pineta 2025</span></span></footer><small class="pineta-trial-version">Versione 114</small>
 <details class="photo-credits" id="photo-credits"><summary id="credits-label">Crediti fotografici</summary><ul><li><strong>Su Guventeddu</strong> — <a href="https://www.sardenya.it/en/destinations/pula-e-teulada/spiagge/su-guventeddu" target="_blank" rel="noopener noreferrer">Sardenya</a></li><li><strong>Sa Colonia – Chia</strong> — <span class="credit-provided">Foto fornita dalla struttura</span></li><li><strong>Chia – Su Giudeu</strong> — <a href="https://commons.wikimedia.org/wiki/File:Chia_beach,_Sardinia,_Italy.jpg" target="_blank" rel="noopener noreferrer">emmequadro61</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> · <span class="credit-adapted">Immagine adattata</span></li><li><strong>Tuerredda</strong> — <span class="credit-provided">Foto fornita dalla struttura</span></li><li><strong>Piazza del Popolo</strong> — <a href="https://medium.com/@angelotolu/teatro-maria-carta-finalmente-c6737cabdfae" target="_blank" rel="noopener noreferrer">Angelo Tolu / Medium</a></li><li><strong>Festa di Sant’Efisio</strong> — <span class="credit-provided">Foto fornita dalla struttura</span></li><li><strong>Chiesa di Sant’Efisio</strong> — <span class="credit-provided">Foto fornita dalla struttura</span></li><li><strong>Festa a mare dell’Assunta</strong> — <a href="https://www.castedduonline.it/nora-festa-dellassunta-tra-messa-processione-in-mare-e-fuochi-dartificio/" target="_blank" rel="noopener noreferrer">Cristian Gonzalez / Casteddu Online</a></li><li><strong>Area archeologica di Nora</strong> — <a href="https://www.getyourguide.com/tr-tr/assemini-l160529/biletler-dahil-nora-arkeolojik-alan-turu-t624156/" target="_blank" rel="noopener noreferrer">GetYourGuide</a></li><li><strong>Acquario di Nora – Laguna di Nora</strong> — <a href="https://aquariumpedia.com/en/i/676-laguna-di-nora/" target="_blank" rel="noopener noreferrer">Aquariumpedia</a></li><li><strong>BluFan – Parco acquatico</strong> — <a href="https://www.liveticket.it/evento.aspx?Id=30452&amp;InstantBuy=1" target="_blank" rel="noopener noreferrer">Liveticket</a></li><li><strong>Museo archeologico Giovanni Patroni</strong> — <a href="https://www.sardegnalive.net/in-sardegna/cagliari/riapre-il-museo-giovanni-patroni-a-pula-un-nuovo-capitolo-per-la-cultura-locale-se56febz" target="_blank" rel="noopener noreferrer">Sardegna Live</a></li></ul></details>
 <script>
 const data={
@@ -750,7 +762,7 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
  const guideScope=new URL('./',document.baseURI).href;
  const guidePath=new URL('./index.html',guideScope).href;
  const workerPath=new URL('./sw.js',guideScope).href;
- const cacheName='pineta-guida-core-113';
+ const cacheName='pineta-guida-core-114';
  async function ready(reg){
   if(reg?.scope!==guideScope || reg.active?.scriptURL!==workerPath || reg.active?.state!=='activated')return false;
   if(navigator.serviceWorker.controller?.scriptURL!==workerPath)return false;
