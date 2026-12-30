@@ -1,8 +1,8 @@
-/* La Pineta V119. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
-const CACHE = 'pineta-guida-core-119';
+/* La Pineta V120. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
+const CACHE = 'pineta-guida-core-120';
 const BASE = new URL('./',self.location.href);
 const PAGE = new URL('index.html',BASE).href;
-const INTEGRITY = "sha256-6v1/p5rISP12E41pir15vuKSDhBe3qIiEvB7PwjCL5U=";
+const INTEGRITY = "sha256-Ic81Gx4DR2wNP+JCkZcAXiw31lCUkxN/42+Ydya0JUQ=";
 const EXTRA = [
   "app-icon-192.png",
   "app-icon-512.png",
