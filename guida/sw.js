@@ -1,12 +1,12 @@
-/* La Pineta V112. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
-const CACHE = 'pineta-guida-core-112';
+/* La Pineta V113. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
+const CACHE = 'pineta-guida-core-113';
 const BASE = new URL('./',self.location.href);
 const PAGE = new URL('index.html',BASE).href;
-const INTEGRITY = "sha256-5r3MD3AHedu/rB4zAxU1Fj8ZXTmJWdENgxjWLocbg3c=";
+const INTEGRITY = "sha256-xRJBjzeVs5/GTRBbZN3zxp6onWEakLgo4/tJNSBh1f0=";
 const EXTRA = [
   "app-icon-192.png",
   "app-icon-512.png",
-  "favicon.ico?v=112",
+  "favicon.ico?v=113",
   "apple-touch-icon.png?v=88",
   "favicon-32.png",
   "manifest-it.webmanifest",
