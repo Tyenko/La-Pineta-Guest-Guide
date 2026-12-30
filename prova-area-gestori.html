@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta http-equiv="Cache-Control" content="no-store">
-<title>La Pineta · Area gestori — Prova 3</title>
+<title>La Pineta · Area gestori — Prova 4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142637;background:#f8f6f1;font:16px/1.5 system-ui,sans-serif}
 header{background:#142637;color:#f8e1a4;padding:22px max(20px,calc((100% - 760px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}header strong{font:italic 35px Georgia,serif;white-space:nowrap}header span{font-size:14px;color:#fff4da;text-align:right}
@@ -16,54 +16,60 @@ button,a.action{display:flex;align-items:center;justify-content:center;text-alig
 button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:none}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}button.primary{background:#142637;color:#fff4da;border-color:#142637}small{display:block;font-size:13px;color:#53616a;margin-top:8px}img{margin-top:12px;max-height:300px;width:100%;object-fit:contain;background:#f3f0e7;border-radius:7px}
 [hidden]{display:none!important}.status{font-size:14px;min-height:22px;color:#285d45;margin-top:8px}.status.error{color:#8b2f27}
 @media(max-width:500px){main{padding:14px}.actions{grid-template-columns:1fr}header strong{font-size:29px}section{padding:14px}}
+#share-language-dialog{border:1px solid #d5c6a5;border-radius:14px;background:#fcfaf6;color:#12283d;padding:22px;width:min(420px,calc(100% - 28px));max-height:85svh;box-shadow:0 15px 50px #12283d50}
+#share-language-dialog::backdrop{background:#10243980}
+#share-language-dialog h2{font:normal 24px/1.25 Georgia,serif;color:#80602d;margin:0 0 7px}
+#share-language-dialog p{font-size:14px;margin:0 0 15px;color:#516373}
+.share-language-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.share-language-option{min-height:48px;display:flex;align-items:center;gap:8px;justify-content:flex-start;border:1px solid #d5c6a5;border-radius:7px;background:#fffdf8;color:#12283d;padding:10px;font-size:15px}
+.share-language-option .flag{display:block;width:36px;height:22px;flex:none;box-shadow:0 0 0 1px #b5ad9b;border-radius:1px}
+.share-language-option[aria-pressed=true]{border-color:#a88b4a;background:#f1e7d0;box-shadow:inset 0 0 0 1px #a88b4a}
+.share-language-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px}
+#share-language-confirm{border:1px solid #bca164;border-radius:7px;background:#12283d;color:#ffe7a2;font-weight:600;min-height:44px;padding:8px 18px}
+
+.flag-it{background:linear-gradient(to right,#009246 0 33.333%,#fff 33.333% 66.667%,#ce2b37 66.667%)}.flag-fr{background:linear-gradient(to right,#002395 0 33.333%,#fff 33.333% 66.667%,#ed2939 66.667%)}.flag-de{background:linear-gradient(to bottom,#000 0 33.333%,#dd0000 33.333% 66.667%,#ffce00 66.667%)}.flag-es{background:linear-gradient(to bottom,#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%)}.flag-pl{background:linear-gradient(to bottom,#fff 0 50%,#dc143c 50%)}
+
+#share-language-cancel{border:0;background:transparent;color:#80602d}#share-language-confirm{min-width:110px}.main-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}.main-actions>*{width:100%;min-height:50px}.pod-extra{margin-top:8px;font-size:13px;color:#53616a}.pod-extra summary{cursor:pointer;color:#80602d}.pod-extra .actions{margin-top:8px}.meter-preview{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;aspect-ratio:3/2;margin:8px 0;background:#f3f0e7;border:1px solid #ded8c7}.full{width:100%}.share-fallback{margin-top:10px}.share-fallback .actions{margin-top:6px}.share-language-option .flag{margin:0}.share-language-option{font-size:15px;justify-content:flex-start}.share-language-option[aria-pressed=true]{color:#12283d}@media(max-width:350px){.share-language-option{font-size:13px;padding:8px;gap:6px}.share-language-option .flag{width:30px;height:19px}}
 </style>
 </head>
 <body>
-<header><strong>La Pineta</strong><span>Area gestori<br>Prova 3</span></header>
+<header><strong>La Pineta</strong><span>Area gestori<br>Prova 4</span></header>
 <main>
 <h1>Utenze e contatori</h1>
-<p class="notice">Prova pubblica temporanea, non autenticata. Il POD e le immagini selezionate restano nella pagina del tuo dispositivo finché non scegli di condividerli. Nessun dato o foto della struttura è pubblicato qui. Usa foto di prova e cancella i dati al termine.</p>
+<p class="notice">Prova pubblica, non autenticata. Il POD va inserito per la prova; la foto dimostrativa non appartiene alla struttura. I dati immessi e le immagini selezionate non vengono pubblicati né conservati dal sito.</p>
 <section>
-<label for="lang">Lingua del messaggio da inviare</label>
-<select id="lang"><option value="it">Italiano</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pl">Polski</option></select>
-</section>
-<section>
-<h2>Energia elettrica</h2><p>Octopus Energy · E-Distribuzione</p>
-<label for="pod">Codice POD</label><input id="pod" type="text" inputmode="text" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="60" placeholder="IT001E… (14 o 15 caratteri)" aria-describedby="pod-validity">
+<h2>Energia elettrica</h2><p>Octopus Energy · E-Distribuzione (Enel)</p>
+<label for="pod">Codice POD</label><input id="pod" type="text" inputmode="text" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="60" placeholder="IT001E…" aria-describedby="pod-validity">
 <div id="pod-validity" class="status" role="status">Inserisci il POD della fornitura.</div>
-<div class="actions"><button type="button" id="copy-pod">Copia POD</button><button type="button" id="select-pod">Seleziona POD</button><a id="sms" class="action" href="sms:3202041500">Verifica tramite SMS</a><button type="button" class="primary" id="website">Copia POD e apri il sito</button></div>
+<div class="main-actions"><a id="sms" class="action" href="sms:3202041500">Verifica POD tramite SMS</a><button type="button" class="primary" id="website">Copia POD e apri Enel</button></div>
 <div id="pod-status" class="status" role="status" aria-live="polite"></div>
-<a id="manual-link" class="action" href="https://www.e-distribuzione.it/interruzione-corrente-primo.html" rel="noreferrer">Apri E-Distribuzione (senza copia)</a>
-<small>Se la copia automatica è bloccata dal telefono: premi Seleziona POD, tieni premuto sul codice, scegli Copia e apri E-Distribuzione. Per gli SMS, invia il solo POD a 320 2041500: la pagina non invia SMS autonomamente.</small>
+<details class="pod-extra" id="pod-help"><summary>Problemi con la copia o con gli SMS?</summary>
+<div class="actions"><button type="button" id="copy-pod">Copia POD</button><button type="button" id="select-pod">Seleziona POD</button></div>
+<a id="manual-link" class="action" href="https://www.e-distribuzione.it/interruzione-corrente-primo.html" rel="noreferrer" style="margin-top:10px">Apri E-Distribuzione (senza copia)</a>
+<small>Premi Seleziona POD, tieni premuto sul codice e scegli Copia. Per gli SMS, invia il solo POD a 320 2041500. L'SMS richiede la tua conferma nell'app Messaggi.</small></details>
 </section>
 <section class="meter" data-type="electric">
-<h2>Contatore elettrico</h2><label for="electric-photo">Foto del contatore / ubicazione</label><input id="electric-photo" type="file" accept="image/*" class="photo">
-<img alt="Anteprima foto contatore elettrico" hidden>
-<label for="electric-note">Nota facoltativa nella lingua del destinatario</label><input id="electric-note" class="note" autocomplete="off" placeholder="Es. Nel vano all'ingresso">
-<div class="actions"><button type="button" class="share primary" disabled>Condividi foto</button><button type="button" class="copy-caption" disabled>Copia messaggio</button></div>
-<a class="download action" hidden>Scarica foto</a><div class="status" role="status"></div>
+<h2>Contatore elettrico</h2>
+<img id="meter-preview" class="meter-preview" alt="Immagine dimostrativa: foto del contatore da inserire">
+<small id="photo-label">Immagine dimostrativa precaricata · la foto reale sarà visibile solamente nell’area protetta.</small>
+<button type="button" class="primary full" id="share-photo" style="margin-top:12px">Condividi foto</button>
+<div id="photo-status" class="status" role="status" aria-live="polite"></div>
+<div class="share-fallback" id="share-fallback" hidden>
+<small>Se l’app di condivisione non supporta la foto e il testo insieme, usa questi pulsanti.</small>
+<div class="actions"><button type="button" id="copy-caption">Copia messaggio</button><a id="download-photo" class="action" download="contatore-elettrico-prova.png">Scarica foto</a></div>
+</div>
+<details class="pod-extra"><summary>Sostituisci immagine per la prova</summary><label for="electric-photo">Scegli una foto di prova dal dispositivo</label><input id="electric-photo" type="file" accept="image/*"><small>La foto rimane nel dispositivo finché la pagina è aperta.</small></details>
 </section>
-<section class="meter" data-type="water">
-<h2>Contatore acqua</h2><label for="water-photo">Foto del contatore / ubicazione</label><input id="water-photo" type="file" accept="image/*" class="photo">
-<img alt="Anteprima foto contatore acqua" hidden>
-<label for="water-note">Nota facoltativa nella lingua del destinatario</label><input id="water-note" class="note" autocomplete="off" placeholder="Es. Nel vano esterno">
-<div class="actions"><button type="button" class="share primary" disabled>Condividi foto</button><button type="button" class="copy-caption" disabled>Copia messaggio</button></div>
-<a class="download action" hidden>Scarica foto</a><div class="status" role="status"></div>
-</section>
-<small>La fotografia è condivisa come file; il messaggio di accompagnamento è tradotto nella lingua selezionata. Alcune app potrebbero non accettare foto e testo nello stesso invio: in quel caso puoi copiare il testo separatamente.</small>
 </main>
+<dialog id="share-language-dialog" aria-labelledby="share-language-title">
+<h2 id="share-language-title">Condividi foto</h2><p>Scegli la lingua del destinatario.</p>
+<div class="share-language-grid" id="share-language-options"><button type="button" class="share-language-option" data-share-lang="it" aria-pressed="true"><span class="flag flag-it"></span>Italiano</button><button type="button" class="share-language-option" data-share-lang="en" aria-pressed="false"><svg class="flag flag-en" viewBox="0 0 60 36" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" stroke-width="3"/><path d="M30 0V36M0 18H60" stroke="#fff" stroke-width="12"/><path d="M30 0V36M0 18H60" stroke="#c8102e" stroke-width="7"/></svg>English</button><button type="button" class="share-language-option" data-share-lang="fr" aria-pressed="false"><span class="flag flag-fr"></span>Français</button><button type="button" class="share-language-option" data-share-lang="de" aria-pressed="false"><span class="flag flag-de"></span>Deutsch</button><button type="button" class="share-language-option" data-share-lang="es" aria-pressed="false"><span class="flag flag-es"></span>Español</button><button type="button" class="share-language-option" data-share-lang="pl" aria-pressed="false"><span class="flag flag-pl"></span>Polski</button></div>
+<div class="share-language-actions"><button id="share-language-cancel" type="button">Annulla</button><button id="share-language-confirm" type="button">Condividi</button></div>
+</dialog>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
 const SITE='https://www.e-distribuzione.it/interruzione-corrente-primo.html';
-const labels={
- it:{electric:'La Pineta — Contatore elettrico. Ecco la foto per individuarlo.',water:'La Pineta — Contatore dell’acqua. Ecco la foto per individuarlo.'},
- en:{electric:'La Pineta — Electricity meter. Here is a photo to help locate it.',water:'La Pineta — Water meter. Here is a photo to help locate it.'},
- de:{electric:'La Pineta — Stromzähler. Hier ein Foto, damit Sie ihn finden.',water:'La Pineta — Wasserzähler. Hier ein Foto, damit Sie ihn finden.'},
- fr:{electric:'La Pineta — Compteur électrique. Voici une photo pour le localiser.',water:'La Pineta — Compteur d’eau. Voici une photo pour le localiser.'},
- es:{electric:'La Pineta — Contador eléctrico. Aquí tiene una foto para localizarlo.',water:'La Pineta — Contador de agua. Aquí tiene una foto para localizarlo.'},
- pl:{electric:'La Pineta — Licznik energii elektrycznej. Oto zdjęcie ułatwiające jego odnalezienie.',water:'La Pineta — Wodomierz. Oto zdjęcie ułatwiające jego odnalezienie.'}
-};
 const pod=byId('pod'),sms=byId('sms'),website=byId('website'),status=byId('pod-status'),validity=byId('pod-validity'),copyPod=byId('copy-pod'),selectPod=byId('select-pod');
 const valid=s=>/^IT001E[0-9]{8,9}$/.test(s);
 const normalize=s=>s.replace(/[\s\u200b-\u200f\ufeff]/g,'').replace(/^\*+|\*+$/g,'').toUpperCase();
@@ -109,33 +115,53 @@ async function doCopy(openSite){
  copyPod.disabled=true;website.disabled=true;
  try{
    const copied=await copyText(pod.value,pod);
-   if(!copied){selectCurrent();status.classList.add('error');status.textContent='Il browser non consente la copia automatica. Tieni premuto sul POD selezionato, scegli Copia, poi premi Apri E-Distribuzione.';return;}
+   if(!copied){byId('pod-help').open=true;selectCurrent();status.classList.add('error');status.textContent='Il browser non consente la copia automatica. Tieni premuto sul POD selezionato, scegli Copia, poi premi Apri E-Distribuzione.';return;}
    status.classList.remove('error');status.textContent='✓ POD copiato. Puoi incollarlo sul sito E-Distribuzione.';
    if(openSite)window.location.assign(SITE);
  }finally{copyPod.disabled=false;website.disabled=false;}
 }
 copyPod.addEventListener('click',()=>doCopy(false));
 website.addEventListener('click',()=>doCopy(true));
-for(const section of document.querySelectorAll('.meter')){
- let file=null,objectUrl=null;
- const input=section.querySelector('.photo'),img=section.querySelector('img'),download=section.querySelector('.download'),share=section.querySelector('.share'),copy=section.querySelector('.copy-caption'),feedback=section.querySelector('.status');
- const caption=()=>labels[byId('lang').value][section.dataset.type]+(section.querySelector('.note').value.trim()?'\n'+section.querySelector('.note').value.trim():'');
- input.addEventListener('change',()=>{
-   if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;file=input.files[0]||null;
-   if(file&&!file.type.startsWith('image/')){feedback.textContent='Seleziona un file immagine.';file=null;}
-   share.disabled=copy.disabled=!file; img.hidden=!file;download.hidden=!file;
-   if(file){objectUrl=URL.createObjectURL(file);img.src=objectUrl;download.href=objectUrl;download.download=file.name;feedback.textContent='';}
-   else{img.removeAttribute('src');download.removeAttribute('href');}
- });
- copy.addEventListener('click',async()=>{if(file)feedback.textContent=await copyText(caption())?'Messaggio copiato.':'Copia non disponibile su questo browser.'});
- share.addEventListener('click',async()=>{
-   if(!file)return;
-   const data={files:[file],text:caption()};
-   if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){
-     try{await navigator.share(data);feedback.textContent='Condivisione completata.';}catch(e){if(e.name!=='AbortError')feedback.textContent='Usa Scarica foto e Copia messaggio.'}
-   }else{feedback.textContent='Condivisione diretta non disponibile: scarica la foto e copia il messaggio per inviarli.'}
- });
+// The placeholder is an actual shareable PNG, deliberately not a pretend meter photo.
+function makeDemoPhoto(){
+ const c=document.createElement('canvas');c.width=900;c.height=600;const x=c.getContext('2d');
+ x.fillStyle='#f3f0e7';x.fillRect(0,0,c.width,c.height);
+ x.strokeStyle='#c6ae78';x.lineWidth=3;x.strokeRect(26,26,848,548);
+ x.textAlign='center';x.fillStyle='#142637';x.font='bold 34px system-ui';x.fillText('LA PINETA',450,174);
+ x.font='42px Georgia';x.fillText('Contatore elettrico',450,270);
+ x.fillStyle='#80602d';x.font='bold 28px system-ui';x.fillText('IMMAGINE DI PROVA',450,345);
+ x.fillStyle='#475564';x.font='23px system-ui';x.fillText('Da sostituire con la foto della struttura',450,393);
+ const raw=atob(c.toDataURL('image/png').split(',')[1]);const bytes=Uint8Array.from(raw,b=>b.charCodeAt(0));
+ return new File([bytes],'contatore-elettrico-prova.png',{type:'image/png'});
 }
+const photoInput=byId('electric-photo'),img=byId('meter-preview'),download=byId('download-photo'),feedback=byId('photo-status'),fallback=byId('share-fallback'),dlg=byId('share-language-dialog');
+let photo=null,objectUrl=null,selectedLang='it',isDemo=true;
+const photoCaptions={it:'La Pineta — Contatore elettrico. Ecco la foto per individuarlo.',en:'La Pineta — Electricity meter. Here is a photo to help locate it.',fr:'La Pineta — Compteur électrique. Voici une photo pour le localiser.',de:'La Pineta — Stromzähler. Hier ein Foto, damit Sie ihn finden.',es:'La Pineta — Contador eléctrico. Aquí tiene una foto para localizarlo.',pl:'La Pineta — Licznik energii elektrycznej. Oto zdjęcie ułatwiające jego odnalezienie.'};
+const demoCaptions={it:'La Pineta — Immagine dimostrativa del contatore elettrico (non è una foto reale).',en:'La Pineta — Electricity meter demonstration image (not an actual photo).',fr:'La Pineta — Image de démonstration du compteur électrique (pas une photo réelle).',de:'La Pineta — Beispielbild des Stromzählers (kein echtes Foto).',es:'La Pineta — Imagen de prueba del contador eléctrico (no es una foto real).',pl:'La Pineta — Przykładowy obraz licznika energii elektrycznej (nie jest to prawdziwe zdjęcie).'};
+const caption=()=> (isDemo?demoCaptions:photoCaptions)[selectedLang];
+function setPhoto(file,demo){
+ if(objectUrl)URL.revokeObjectURL(objectUrl);photo=file;isDemo=demo;objectUrl=URL.createObjectURL(photo);img.src=objectUrl;
+ img.alt=demo?'Immagine dimostrativa: foto del contatore da inserire':'Foto del contatore selezionata per la prova';download.href=objectUrl;download.download=photo.name;
+ byId('photo-label').textContent=demo?'Immagine dimostrativa precaricata · la foto reale sarà visibile solamente nell’area protetta.':'Foto selezionata dal dispositivo · non pubblicata.';
+ fallback.hidden=true;feedback.textContent='';
+}
+setPhoto(makeDemoPhoto(),true);
+photoInput.addEventListener('change',()=>{const f=photoInput.files[0];if(!f)return;if(!f.type.startsWith('image/')){feedback.textContent='Seleziona un file immagine.';return;}setPhoto(f,false);});
+function selectLanguage(lang){selectedLang=lang;document.querySelectorAll('[data-share-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.shareLang===lang)));}
+function closeDialog(){if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open');}
+byId('share-photo').addEventListener('click',()=>{feedback.textContent='';fallback.hidden=true;selectLanguage('it');if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');});
+byId('share-language-options').addEventListener('click',e=>{const b=e.target.closest('[data-share-lang]');if(b)selectLanguage(b.dataset.shareLang);});
+byId('share-language-cancel').addEventListener('click',closeDialog);
+byId('share-language-confirm').addEventListener('click',async()=>{
+ closeDialog();const data={files:[photo],text:caption()};
+ // Keep navigator.share in the user-confirm action for Android and iOS.
+ if(typeof navigator.share==='function'){
+   try{if(!navigator.canShare||navigator.canShare(data)){await navigator.share(data);feedback.textContent='Condivisione completata.';return;}}catch(e){if(e.name==='AbortError')return;}
+ }
+ fallback.hidden=false;feedback.textContent='Condivisione diretta non disponibile. Scarica la foto e copia il messaggio nella lingua scelta.';
+});
+byId('copy-caption').addEventListener('click',async()=>{feedback.textContent=await copyText(caption())?'Messaggio copiato.':'Copia non disponibile in questo browser.';});
+
 refresh();
 </script>
 </body></html>
