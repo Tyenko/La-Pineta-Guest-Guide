@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Cache-Control" content="no-store">
-<title>La Pineta · Area gestori — Prova 7</title>
+
+<title>La Pineta · Area gestori — Prova 8</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142637;background:#f8f6f1;font:16px/1.5 system-ui,sans-serif}
 header{background:#142637;color:#f8e1a4;padding:22px max(20px,calc((100% - 760px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}header strong{font:italic 35px Georgia,serif;white-space:nowrap}header span{font-size:14px;color:#fff4da;text-align:right}
@@ -32,17 +32,23 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 #share-language-cancel{border:0;background:transparent;color:#80602d}#share-language-confirm{min-width:110px}.main-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}.main-actions>*{width:100%;min-height:50px}.pod-extra{margin-top:8px;font-size:13px;color:#53616a}.pod-extra summary{cursor:pointer;color:#80602d}.pod-extra .actions{margin-top:8px}.meter-preview{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;aspect-ratio:3/2;margin:8px 0;background:#f3f0e7;border:1px solid #ded8c7}.full{width:100%}.share-fallback{margin-top:10px}.share-fallback .actions{margin-top:6px}.share-language-option .flag{margin:0}.share-language-option{font-size:15px;justify-content:flex-start}.share-language-option[aria-pressed=true]{color:#12283d}@media(max-width:350px){.share-language-option{font-size:13px;padding:8px;gap:6px}.share-language-option .flag{width:30px;height:19px}}
 
 .settings-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}.settings-bar button{min-height:44px;background:transparent;color:#80602d;border-color:#c6ae78}.settings-bar small{margin:0}.water-code{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin:12px 0}.water-code label{margin:0}.water-code button{min-height:40px;padding:8px 12px}.water-code span{word-break:break-all}.settings-dialog{border:1px solid #d5c6a5;border-radius:14px;background:#fcfaf6;color:#12283d;padding:18px;width:min(510px,calc(100% - 24px));max-height:85svh;overflow:auto;box-shadow:0 15px 50px #12283d50}.settings-dialog::backdrop{background:#10243980}.settings-dialog h2{color:#80602d;font-size:25px}.settings-dialog fieldset{margin:15px 0;border:1px solid #ded8c7;border-radius:8px;padding:12px}.settings-dialog legend{font-weight:600;padding:0 6px}.settings-dialog .notice{font-size:13px;margin:12px 0}.settings-dialog .dialog-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}.settings-dialog .dialog-actions button{flex:1}.settings-dialog .error{color:#8b2f27}.settings-dialog input{margin-bottom:3px}.settings-dialog [hidden]{display:none!important}
-</style>
+.vault-access{max-width:510px;margin:20px auto}.vault-access h2{color:#80602d}.vault-access button{width:100%;margin-top:12px}.vault-tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.vault-tools>*{flex:1;min-width:140px}.vault-publish{margin:14px 0}.vault-publish .actions{margin-top:8px}.vault-access small{line-height:1.55}.meter .change-photo{width:100%;min-height:44px;background:transparent;color:#80602d;margin-top:8px}.vault-access input{margin-bottom:5px}.archive-warning{font-size:13px;color:#8b2f27}#vault-tools-top{display:flex;align-items:center;justify-content:space-between;gap:8px}#lock-vault{min-height:40px;padding:8px 12px}.file-field{margin:12px 0}.vault-access a{color:#80602d}#photo-edit-form input{margin-bottom:8px}</style>
 </head>
 <body>
-<header><strong>La Pineta</strong><span>Area gestori<br>Prova 7</span></header>
+<header><strong>La Pineta</strong><span>Area gestori<br>Prova 8</span></header>
 <main>
 <h1>Utenze e contatori</h1>
-<p class="notice">Prova pubblica, non autenticata. Usa solo dati dimostrativi: le modifiche rimangono in memoria fino alla chiusura o ricarica della pagina. Il codice di prova non protegge dati reali.</p>
+<p class="notice" id="archive-state" role="status">Verifica archivio in corso…</p>
+<div id="vault-locked" class="vault-access"><section><h2>Archivio privato</h2><p>Le utenze e le fotografie sono decifrate sul dispositivo con la tua password. GitHub conserva solo il file cifrato.</p>
+<form id="unlock-form" hidden><label for="unlock-password">Password Area gestori</label><input id="unlock-password" type="password" autocomplete="current-password" required><button type="submit" class="primary">Accedi</button></form>
+<form id="create-form" hidden><p>Primo avvio: crea l'archivio cifrato con una nuova passphrase. Conservala in un luogo sicuro: non può essere recuperata dal sito.</p><label for="new-password">Nuova passphrase (almeno 20 caratteri)</label><input id="new-password" type="password" autocomplete="new-password" required minlength="20"><label for="new-password-confirm">Ripeti la passphrase</label><input id="new-password-confirm" type="password" autocomplete="new-password" required minlength="20"><button type="submit" class="primary">Crea archivio cifrato</button></form>
+<div class="status" id="auth-message" role="status"></div><button id="select-remote" type="button" hidden>Scarta bozza e usa archivio pubblicato</button><button id="discard-draft" type="button" hidden>Elimina bozza locale non pubblicata</button><details class="pod-extra" id="archive-import-label"><summary>Importa backup cifrato</summary><label for="archive-import">File archivio cifrato</label><input id="archive-import" type="file" accept=".json,application/json"></details></section></div>
+<div class="vault-tools"><button type="button" id="sync-archive">Verifica aggiornamenti</button><button type="button" id="persist-area">Proteggi dati offline</button></div><small id="offline-state" role="status"></small>
+<div id="vault-content" hidden><div id="vault-tools-top"><h2>Dati riservati</h2><button id="lock-vault" type="button">Blocca area</button></div><section class="vault-publish"><h2>Archivio condiviso</h2><p id="pending-note" class="status" role="status"></p><small>La pubblicazione richiede l'accesso a GitHub: scarica il file cifrato, caricalo nella cartella principale con il nome esatto <strong>area-gestori.archivio-cifrato.json</strong> e conferma il commit. Non caricare mai le foto originali. Se esiste già un'altra versione, controllala prima di pubblicare.</small><div class="actions"><button id="download-encrypted" type="button" disabled>Scarica archivio cifrato</button><a id="publish-link" class="action primary" href="https://github.com/Tyenko/La-Pineta-Guest-Guide/upload/main" target="_blank" rel="noopener noreferrer" hidden>Apri pubblicazione GitHub</a></div><small id="published-check">Dopo il commit, attendi GitHub Pages e premi Verifica aggiornamenti.</small></section>
 <div class="settings-bar"><button type="button" id="edit-utilities">Modifica utenze</button><small id="last-modified">Nessuna modifica in questa prova</small></div><div id="settings-feedback" class="status" role="status" aria-live="polite"></div>
 <section>
 <h2>Energia elettrica</h2><p id="electric-provider">Octopus Energy · E-Distribuzione (Enel)</p>
-<label for="pod">Codice POD</label><input id="pod" type="text" inputmode="text" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="60" placeholder="IT001E…" aria-describedby="pod-validity">
+<label for="pod">Codice POD</label><input id="pod" type="text" readonly inputmode="text" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="60" placeholder="IT001E…" aria-describedby="pod-validity">
 <div id="pod-validity" class="status" role="status">Inserisci il POD della fornitura.</div>
 <div class="main-actions"><a id="sms" class="action" href="sms:3202041500">Verifica POD tramite SMS</a><button type="button" class="primary" id="website">Copia POD e apri Enel</button></div>
 <div id="pod-status" class="status" role="status" aria-live="polite"></div>
@@ -61,7 +67,7 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 <small>Se l’app di condivisione non supporta la foto e il testo insieme, usa questi pulsanti.</small>
 <div class="actions"><button type="button" id="copy-caption">Copia messaggio</button><a id="download-photo" class="action" download="contatore-elettrico-prova.png">Scarica foto</a></div>
 </div>
-<details class="pod-extra"><summary>Sostituisci immagine per la prova</summary><label for="electric-photo">Scegli una foto di prova dal dispositivo</label><input id="electric-photo" type="file" accept="image/*"><small>La foto rimane nel dispositivo finché la pagina è aperta.</small></details>
+<button type="button" class="change-photo" id="electric-photo">Cambia foto</button>
 </section>
 <section>
 <h2>Fornitura acqua</h2><p id="water-provider">Abbanoa · Pula</p>
@@ -79,9 +85,9 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 <small>Se l’app di condivisione non supporta la foto e il testo insieme, usa questi pulsanti.</small>
 <div class="actions"><button type="button" id="water-copy-caption">Copia messaggio</button><a id="water-download-photo" class="action" download="contatore-acqua-prova.png">Scarica foto</a></div>
 </div>
-<details class="pod-extra"><summary>Sostituisci immagine per la prova</summary><label for="water-photo">Scegli una foto di prova dal dispositivo</label><input id="water-photo" type="file" accept="image/*"><small>La foto rimane nel dispositivo finché la pagina è aperta.</small></details>
+<button type="button" class="change-photo" id="water-photo">Cambia foto</button>
 </section>
-</main>
+</div></main>
 <dialog id="share-language-dialog" aria-labelledby="share-language-title">
 <h2 id="share-language-title">Condividi foto</h2><p>Scegli la lingua del destinatario.</p>
 <div class="share-language-grid" id="share-language-options"><button type="button" class="share-language-option" data-share-lang="it" aria-pressed="true"><span class="flag flag-it"></span>Italiano</button><button type="button" class="share-language-option" data-share-lang="en" aria-pressed="false"><svg class="flag flag-en" viewBox="0 0 60 36" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" stroke-width="3"/><path d="M30 0V36M0 18H60" stroke="#fff" stroke-width="12"/><path d="M30 0V36M0 18H60" stroke="#c8102e" stroke-width="7"/></svg>English</button><button type="button" class="share-language-option" data-share-lang="fr" aria-pressed="false"><span class="flag flag-fr"></span>Français</button><button type="button" class="share-language-option" data-share-lang="de" aria-pressed="false"><span class="flag flag-de"></span>Deutsch</button><button type="button" class="share-language-option" data-share-lang="es" aria-pressed="false"><span class="flag flag-es"></span>Español</button><button type="button" class="share-language-option" data-share-lang="pl" aria-pressed="false"><span class="flag flag-pl"></span>Polski</button></div>
@@ -89,10 +95,10 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 </dialog>
 <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
 <h2 id="settings-title">Modifica utenze</h2>
-<p class="notice">Simulazione della doppia verifica. Usa il codice dimostrativo <strong>123456</strong>, non una password vera. Nessun dato viene condiviso o salvato online.</p>
+<p class="notice">Conferma la password prima di modificare e nuovamente prima di salvare la nuova versione cifrata.</p>
 <form id="settings-auth-form">
 <p id="settings-auth-text">Prima verifica: conferma per accedere alle modifiche.</p>
-<label for="settings-password">Password di prova</label><input id="settings-password" type="password" required autocomplete="off" inputmode="numeric" maxlength="20" enterkeyhint="go">
+<label for="settings-password">Password Area gestori</label><input id="settings-password" type="password" required autocomplete="current-password" enterkeyhint="go">
 <div id="settings-auth-error" class="status error" role="alert"></div>
 <div class="dialog-actions"><button type="button" data-cancel-settings>Annulla</button><button type="submit" id="settings-auth-confirm" class="primary">Accedi alle modifiche</button></div>
 </form>
@@ -113,10 +119,21 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 <label for="edit-water-location">Ubicazione contatore</label><input id="edit-water-location" name="waterLocation" maxlength="200" placeholder="Facoltativa">
 </fieldset><div id="settings-edit-error" class="status error" role="alert"></div>
 <div class="dialog-actions"><button type="button" data-cancel-settings>Annulla</button><button type="submit" class="primary">Salva modifiche</button></div>
-</form></dialog>
+</form><form id="photo-edit-form" hidden><label for="photo-file">Scegli la nuova foto</label><input type="file" id="photo-file" accept="image/*" required><p class="notice">La foto sarà cifrata sul dispositivo. Verrà salvata soltanto dopo la seconda conferma.</p><div id="photo-edit-error" class="status error" role="alert"></div><div class="dialog-actions"><button type="button" data-cancel-settings>Annulla</button><button type="submit" class="primary">Salva foto</button></div></form></dialog>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
+// A password-derived AES-GCM key. No password, plaintext, or GitHub credential is stored on disk.
+const ENC_FORMAT='la-pineta-gestori-v1', ITERATIONS=600000, MAX_ENVELOPE=24*1024*1024;
+const utf8=new TextEncoder(), decoder=new TextDecoder('utf-8',{fatal:true});
+function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(s);}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+function checkEnvelope(e){if(!e||e.format!==ENC_FORMAT||e.kdf!=='PBKDF2-SHA256'||e.iterations!==ITERATIONS||e.cipher!=='AES-256-GCM'||typeof e.data!=='string'||e.data.length>MAX_ENVELOPE||typeof e.salt!=='string'||typeof e.iv!=='string'||unb64(e.salt).length!==16||unb64(e.iv).length!==12||e.data.length<24)throw Error('Formato archivio non valido.');return e;}
+async function derive(pass,salt){const key=await crypto.subtle.importKey('raw',utf8.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITERATIONS,hash:'SHA-256'},key,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function encryptArchive(payload,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const key=await derive(pass,salt);const bytes=utf8.encode(JSON.stringify(payload));try{const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:utf8.encode(ENC_FORMAT),tagLength:128},key,bytes);return checkEnvelope({format:ENC_FORMAT,kdf:'PBKDF2-SHA256',iterations:ITERATIONS,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(data))});}finally{bytes.fill(0);}}
+async function decryptArchive(e,pass){checkEnvelope(e);const key=await derive(pass,unb64(e.salt));const bytes=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(e.iv),additionalData:utf8.encode(ENC_FORMAT),tagLength:128},key,unb64(e.data)));try{return JSON.parse(decoder.decode(bytes));}finally{bytes.fill(0);}}
+const sameEnvelope=(a,b)=>!!a&&!!b&&a.salt===b.salt&&a.iv===b.iv&&a.data===b.data;
+
 const DEFAULT_SETTINGS={supplier:'Octopus Energy',distributor:'E-Distribuzione (Enel)',pod:'',smsNumber:'3202041500',electricUrl:'https://www.e-distribuzione.it/interruzione-corrente-primo.html',electricLocation:'',waterManager:'Abbanoa',waterAccount:'',waterPhone:'800022040',waterReports:'https://www.abbanoa.it/Documenti-e-dati/Dataset/Segnalazioni',waterAlerts:'https://www.abbanoa.it/content/search?SearchText=Pula&Subtree%5B%5D=77&Sort=published&Order=desc',waterLocation:''};
 let settings={...DEFAULT_SETTINGS};
 const pod=byId('pod'),sms=byId('sms'),website=byId('website'),status=byId('pod-status'),validity=byId('pod-validity'),copyPod=byId('copy-pod'),selectPod=byId('select-pod');
@@ -197,9 +214,9 @@ function meterConfig(prefix,inputId,title,filename,captions,demoCaptions){
   m.label.textContent=demo?'Immagine dimostrativa precaricata · la foto reale sarà visibile solamente nell’area protetta.':'Foto selezionata dal dispositivo · non pubblicata.';
   m.fallback.hidden=true;m.feedback.textContent='';
  };
- setPhoto(makeDemoPhoto(title,filename),true);
- m.input.addEventListener('change',()=>{const f=m.input.files[0];if(!f)return;if(!f.type.startsWith('image/')){m.feedback.textContent='Seleziona un file immagine.';return;}setPhoto(f,false);});
- m.share.addEventListener('click',()=>{activeMeter=m;m.feedback.textContent='';m.fallback.hidden=true;byId('share-language-title').textContent='Condividi foto · '+m.title;selectLanguage('it');if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');});
+
+ m.setPhoto=setPhoto;m.clearPhoto=()=>{if(m.objectUrl)URL.revokeObjectURL(m.objectUrl);m.objectUrl=null;m.photo=null;m.img.removeAttribute('src');m.download.removeAttribute('href');m.fallback.hidden=true;m.feedback.textContent='';};
+ m.share.addEventListener('click',()=>{if(!session||!m.photo)return;activeMeter=m;m.feedback.textContent='';m.fallback.hidden=true;byId('share-language-title').textContent='Condividi foto · '+m.title;selectLanguage('it');if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');});
  m.copy.addEventListener('click',async()=>{m.feedback.textContent=await copyText(caption(m))?'Messaggio copiato.':'Copia non disponibile in questo browser.';});
  return m;
 }
@@ -211,16 +228,17 @@ const water=meterConfig('water-','water-photo','Contatore acqua','contatore-acqu
 byId('share-language-options').addEventListener('click',e=>{const b=e.target.closest('[data-share-lang]');if(b)selectLanguage(b.dataset.shareLang);});
 byId('share-language-cancel').addEventListener('click',closeDialog);
 byId('share-language-confirm').addEventListener('click',async()=>{
- const m=activeMeter;if(!m)return;m.lang=selectedLang;closeDialog();const data={files:[m.photo],text:caption(m)};
+ const m=activeMeter;if(!session||!m?.photo)return;m.lang=selectedLang;closeDialog();const data={files:[m.photo],text:caption(m)};
  if(typeof navigator.share==='function'){
    try{if(!navigator.canShare||navigator.canShare(data)){await navigator.share(data);m.feedback.textContent='Condivisione completata.';return;}}catch(e){if(e.name==='AbortError')return;}
  }
  m.fallback.hidden=false;m.feedback.textContent='Condivisione diretta non disponibile. Scarica la foto e copia il messaggio nella lingua scelta.';
 });
 
-// Demonstration only: no persistence, no real authentication. A real backend must enforce both checks server-side.
+// Modification requires proof of the password at both steps; ciphertext only is persisted.
 const settingsDlg=byId('settings-dialog'),authForm=byId('settings-auth-form'),editForm=byId('settings-edit-form'),passwordInput=byId('settings-password');
-let authStage=1,pendingSettings=null;
+const photoForm=byId('photo-edit-form');
+let authStage=1,pendingSettings=null,pendingPhoto=null,editMode='settings';
 function applySettings(){
  byId('electric-provider').textContent=settings.supplier+' · '+settings.distributor;
  byId('water-provider').textContent=settings.waterManager+' · Pula';
@@ -237,14 +255,16 @@ function applySettings(){
  byId('water-info').textContent=settings.waterManager.toLowerCase()==='abbanoa'&&settings.waterAlerts===DEFAULT_SETTINGS.waterAlerts&&settings.waterReports===DEFAULT_SETTINGS.waterReports&&settings.waterPhone===DEFAULT_SETTINGS.waterPhone?'Negli avvisi Pula è già impostata. Per le segnalazioni di pronto intervento seleziona Pula nel filtro Comune. Il numero verde guasti è gratuito e attivo 24 ore su 24.':'Verifica le segnalazioni e gli avvisi tramite i collegamenti configurati.';
  for(const [id,value] of [['electric-location',settings.electricLocation],['water-location',settings.waterLocation]]){const el=byId(id);el.textContent=value?'Ubicazione: '+value:'';el.hidden=!value;}
 }
-function showAuth(stage){authStage=stage;authForm.hidden=false;editForm.hidden=true;passwordInput.value='';byId('settings-auth-error').textContent='';byId('settings-auth-text').textContent=stage===1?'Prima verifica: conferma per accedere alle modifiche.':'Seconda verifica: inserisci nuovamente la password per salvare tutte le modifiche.';byId('settings-auth-confirm').textContent=stage===1?'Accedi alle modifiche':'Conferma salvataggio';if(settingsDlg.open)passwordInput.focus();}
-function cancelSettings(){pendingSettings=null;authStage=1;passwordInput.value='';editForm.reset();settingsDlg.close();}
-byId('edit-utilities').addEventListener('click',()=>{pendingSettings=null;showAuth(1);settingsDlg.showModal();passwordInput.focus();byId('settings-feedback').textContent='';});
+function showAuth(stage){authStage=stage;authForm.hidden=false;editForm.hidden=true;photoForm.hidden=true;passwordInput.value='';byId('settings-auth-error').textContent='';byId('settings-auth-text').textContent=stage===1?'Prima verifica: conferma per accedere alle modifiche.':'Seconda verifica: inserisci nuovamente la password per salvare tutte le modifiche.';byId('settings-auth-confirm').textContent=stage===1?'Accedi alle modifiche':'Conferma salvataggio';if(settingsDlg.open)passwordInput.focus();}
+function cancelSettings(){pendingSettings=null;pendingPhoto=null;authStage=1;passwordInput.value='';editForm.reset();photoForm.reset();settingsDlg.close();}
+function openEditor(mode){if(!session||busy)return;editMode=mode;pendingSettings=null;pendingPhoto=null;byId('settings-title').textContent=mode==='settings'?'Modifica utenze':mode==='electric'?'Cambia foto · Contatore elettrico':'Cambia foto · Contatore acqua';showAuth(1);settingsDlg.showModal();passwordInput.focus();byId('settings-feedback').textContent='';}
+byId('edit-utilities').addEventListener('click',()=>openEditor('settings'));
+byId('electric-photo').addEventListener('click',()=>openEditor('electric'));
+byId('water-photo').addEventListener('click',()=>openEditor('water'));
 settingsDlg.querySelectorAll('[data-cancel-settings]').forEach(b=>b.addEventListener('click',cancelSettings));
 settingsDlg.addEventListener('cancel',e=>{e.preventDefault();cancelSettings();});
-authForm.addEventListener('submit',e=>{e.preventDefault();const accepted=passwordInput.value==='123456';passwordInput.value='';if(!accepted){byId('settings-auth-error').textContent='Codice di prova errato. Nessuna modifica applicata.';return;}if(authStage===1){for(const [k,v] of Object.entries(settings))editForm.elements.namedItem(k).value=v;authForm.hidden=true;editForm.hidden=false;byId('settings-edit-error').textContent='';editForm.elements.namedItem('supplier').focus();return;}
- if(authStage===2&&pendingSettings){settings={...pendingSettings};applySettings();byId('last-modified').textContent='Ultima modifica: '+new Date().toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'});byId('settings-feedback').textContent='Modifiche confermate nella prova. Non salvate online.';cancelSettings();}
-});
+authForm.addEventListener('submit',async e=>{e.preventDefault();if(!session||!current||!beginWork())return;const token=epoch,pass=passwordInput.value,stage=authStage,mode=editMode,env=current;passwordInput.value='';msg('settings-auth-error','Verifica password…');try{await decryptArchive(env,pass);if(token!==epoch||!session||!settingsDlg.open||stage!==authStage||mode!==editMode)return;if(stage===1){authForm.hidden=true;if(mode==='settings'){for(const [k,v] of Object.entries(settings))editForm.elements.namedItem(k).value=v;editForm.hidden=false;msg('settings-edit-error','');editForm.elements.namedItem('supplier').focus();}else{photoForm.hidden=false;photoForm.reset();msg('photo-edit-error','');}return;}const next={...session,modified:new Date().toISOString(),settings:mode==='settings'?pendingSettings:session.settings,photos:{...session.photos}};if(mode!=='settings'){if(!pendingPhoto)return;next.photos[mode]=pendingPhoto;}const encrypted=await encryptArchive(validatePayload(next),pass);if(token!==epoch||!session||!settingsDlg.open||stage!==authStage||mode!==editMode)return;draft={base:draft?draft.base:published?.iv??null,envelope:encrypted};current=encrypted;const saved=await storeLocal();if(token!==epoch)return;await renderSession(next);cancelSettings();msg('settings-feedback',saved?'Modifica cifrata e conservata sul dispositivo. Pubblica il file per sincronizzarla.':'Modifica cifrata in memoria. Scarica subito il file: il browser non consente il salvataggio locale.',!saved);}catch{msg('settings-auth-error','Password errata o impossibile cifrare l’archivio. Nessuna modifica applicata.',true);}finally{endWork();}});
+photoForm.addEventListener('submit',async e=>{e.preventDefault();if(!session||!beginWork())return;const token=epoch,mode=editMode;msg('photo-edit-error','Preparazione foto…');try{const p=await sanitizePhoto(byId('photo-file').files[0]);if(token!==epoch||!session||!settingsDlg.open||editMode!==mode||photoForm.hidden)return;pendingPhoto=p;photoForm.reset();showAuth(2);}catch(err){msg('photo-edit-error',err.message||'Foto non leggibile.',true);}finally{endWork();}});
 function isHttps(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
 editForm.addEventListener('submit',e=>{e.preventDefault();const next=Object.fromEntries([...new FormData(editForm)].map(([k,v])=>[k,String(v).trim()]));next.pod=normalize(next.pod);for(const k of ['smsNumber','waterPhone'])next[k]=next[k].replace(/[\s().-]/g,'');const fail=msg=>{byId('settings-edit-error').textContent=msg;};
  if(!next.supplier||!next.distributor||!next.waterManager)return fail('Inserisci i nomi dei gestori e del distributore.');
@@ -254,7 +274,41 @@ editForm.addEventListener('submit',e=>{e.preventDefault();const next=Object.from
  pendingSettings=next;showAuth(2);
 });
 byId('copy-water-account').addEventListener('click',async()=>{if(settings.waterAccount)byId('water-account-feedback').textContent=await copyText(settings.waterAccount)?'Codice utenza copiato.':'Copia non disponibile.';});
-applySettings();
+const ARCHIVE_NAME='area-gestori.archivio-cifrato.json', ARCHIVE_URL=new URL(ARCHIVE_NAME,location.href), GITHUB_UPLOAD='https://github.com/Tyenko/La-Pineta-Guest-Guide/upload/main';
+let published=null,draft=null,current=null,session=null,hasLocal=false,storageReady=false,busy=false,epoch=0,remoteStatus='loading',remoteChecked=false;
+const $=byId;
+function msg(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error);}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('la-pineta-area-gestori-cifrata',1);r.onupgradeneeded=()=>r.result.createObjectStore('encrypted');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function readLocal(){const db=await openDB();try{return await new Promise((ok,no)=>{const t=db.transaction('encrypted','readonly'),r=t.objectStore('encrypted').get('state');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});}finally{db.close();}}
+async function storeLocal(){try{const db=await openDB();try{await new Promise((ok,no)=>{const t=db.transaction('encrypted','readwrite');t.objectStore('encrypted').put({published,draft},'state');t.oncomplete=ok;t.onerror=()=>no(t.error);t.onabort=()=>no(t.error);});}finally{db.close();}hasLocal=!!(published||draft);storageReady=true;return true;}catch{storageReady=false;return false;}}
+function trustedSettings(s){if(!s||typeof s!=='object')throw Error('Dati archivio non validi.');const clean={};for(const k of Object.keys(DEFAULT_SETTINGS)){if(typeof s[k]!=='string'||s[k].length>800)throw Error('Dati archivio non validi.');clean[k]=s[k];}if(!['electricUrl','waterReports','waterAlerts'].every(k=>isHttps(clean[k]))||!['smsNumber','waterPhone'].every(k=>/^\+?[0-9]{5,15}$/.test(clean[k]))||clean.pod&&!valid(clean.pod))throw Error('Dati utenza non validi.');return clean;}
+function validatePhoto(p){if(p===null)return null;if(!p||p.type!=='image/jpeg'||typeof p.data!=='string'||p.data.length>8*1024*1024)throw Error('Foto non valida.');return {type:p.type,data:p.data};}
+function validatePayload(p){if(!p||p.version!==1||typeof p.modified!=='string'||!Number.isFinite(Date.parse(p.modified)))throw Error('Archivio non valido.');return {version:1,modified:p.modified,settings:trustedSettings(p.settings),photos:{electric:validatePhoto(p.photos?.electric),water:validatePhoto(p.photos?.water)}};}
+function newPayload(){return {version:1,modified:new Date().toISOString(),settings:{...DEFAULT_SETTINGS},photos:{electric:null,water:null}};}
+function selectedArchive(){return draft?.envelope||published;}
+function isConflict(){return !!(draft&&published&&!sameEnvelope(draft.envelope,published)&&draft.base!==published.iv);}
+function statusText(){if(remoteStatus==='online')return 'Archivio pubblicato rilevato su GitHub.';if(remoteStatus==='missing')return 'Nessun archivio pubblicato su GitHub.';if(remoteStatus==='bad')return 'Archivio online non leggibile. Non sovrascriverlo: verifica il file.';if(remoteStatus==='offline')return 'Connessione non disponibile: puoi usare la copia cifrata locale, se presente.';return 'Verifica archivio in corso…';}
+function updateArchiveUI(){const env=selectedArchive();$('unlock-form').hidden=!env||!!session;$('create-form').hidden=!!env||!!session||remoteStatus!=='missing';$('vault-locked').hidden=!!session;$('vault-content').hidden=!session;$('select-remote').hidden=!isConflict()||!!session;$('discard-draft').hidden=!draft||!!session||isConflict();$('archive-import-label').hidden=!!session;$('download-encrypted').disabled=!(session&&draft);$('publish-link').hidden=!(session&&draft);$('published-check').hidden=!session;$('pending-note').hidden=!session;msg('archive-state',statusText()+(env&&hasLocal?' Copia cifrata locale disponibile.':''));if(session){msg('pending-note',isConflict()?'Attenzione: GitHub contiene un’altra versione. Pubblica solo dopo aver verificato quale versione mantenere.':draft?'Modifiche cifrate pronte. Scarica il file e pubblicalo su GitHub per aggiornarle sugli altri dispositivi.':'Archivio sincronizzato con l’ultima copia rilevata.');$('download-encrypted').disabled=!draft;$('publish-link').hidden=!draft||isConflict()||!remoteChecked;}}
+async function syncRemote(){remoteChecked=false;try{const c=new AbortController(),timer=setTimeout(()=>c.abort(),6500);let r;try{r=await fetch(ARCHIVE_URL.href+'?check='+Date.now(),{cache:'no-store',signal:c.signal,credentials:'omit'});}finally{clearTimeout(timer);}if(r.status===404){remoteStatus='missing';remoteChecked=true;if(published){remoteStatus='bad';remoteChecked=false;}}else if(r.ok){let e;try{const raw=await r.text();if(raw.length>MAX_ENVELOPE+2048)throw Error();e=checkEnvelope(JSON.parse(raw));}catch{remoteStatus='bad';updateArchiveUI();return;}published=e;remoteStatus='online';remoteChecked=true;if(draft&&sameEnvelope(draft.envelope,published))draft=null;}else remoteStatus='offline';}catch{remoteStatus='offline';}await storeLocal();updateArchiveUI();}
+async function initArchive(){try{const data=await readLocal();if(data?.published)published=checkEnvelope(data.published);if(data?.draft?.envelope)draft={base:data.draft.base??null,envelope:checkEnvelope(data.draft.envelope)};hasLocal=!!(published||draft);storageReady=true;}catch{}updateArchiveUI();await syncRemote();updateArchiveUI();}
+async function renderSession(p){session=validatePayload(p);settings={...session.settings};applySettings();$('last-modified').textContent='Ultima modifica: '+new Date(session.modified).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'});for(const [type,m] of [['electric',electric],['water',water]]){const photo=session.photos[type];if(photo){m.setPhoto(new File([unb64(photo.data)],type==='electric'?'contatore-elettrico.jpg':'contatore-acqua.jpg',{type:photo.type}),false);m.label.textContent='Foto decifrata sul dispositivo.';}else{m.setPhoto(makeDemoPhoto(m.title,m.filename),true);m.label.textContent='Nessuna foto riservata configurata.';}}updateArchiveUI();}
+function lockArchive(){epoch++;session=null;current=null;settings={...DEFAULT_SETTINGS};pendingSettings=null;pendingPhoto=null;activeMeter=null;for(const m of [electric,water])m.clearPhoto();for(const d of [dlg,settingsDlg])if(d.open)d.close();for(const id of ['unlock-password','new-password','new-password-confirm','settings-password'])$(id).value='';editForm.reset();photoForm.reset();applySettings();msg('settings-feedback','');msg('auth-message','');$('last-modified').textContent='';updateArchiveUI();}
+function beginWork(){if(busy)return false;busy=true;return true;}function endWork(){busy=false;}
+$('unlock-form').addEventListener('submit',async e=>{e.preventDefault();if(!beginWork())return;const token=epoch,pass=$('unlock-password').value;$('unlock-password').value='';msg('auth-message','Decifratura…');try{const env=selectedArchive();if(!env)throw Error();const p=await decryptArchive(env,pass);if(token!==epoch)return;current=env;await renderSession(p);msg('auth-message','');}catch{msg('auth-message','Password errata oppure archivio danneggiato.',true);}finally{endWork();}});
+$('create-form').addEventListener('submit',async e=>{e.preventDefault();const p=$('new-password').value,q=$('new-password-confirm').value;$('new-password').value='';$('new-password-confirm').value='';if(p.length<20||p===p.toLowerCase()&&!/[0-9]/.test(p)&&p.split(/\s+/).length<5||p!==q){msg('auth-message','Usa una passphrase robusta di almeno 20 caratteri (ad esempio cinque parole casuali) e ripetila correttamente.',true);return;}if(!beginWork())return;const token=epoch;msg('auth-message','Creazione archivio cifrato…');try{const payload=newPayload(),env=await encryptArchive(payload,p);if(token!==epoch||selectedArchive())return;draft={base:null,envelope:env};current=env;await storeLocal();await renderSession(payload);msg('auth-message','');}catch{msg('auth-message','Impossibile creare l’archivio cifrato.',true);}finally{endWork();}});
+$('lock-vault').addEventListener('click',lockArchive);
+$('sync-archive').addEventListener('click',async()=>{if(!beginWork())return;try{const before=current;await syncRemote();if(session&&(!sameEnvelope(before,selectedArchive())||isConflict())){lockArchive();msg('auth-message','È disponibile un’altra versione. Accedi nuovamente per verificare l’archivio.',true);}}finally{endWork();}});
+$('select-remote').addEventListener('click',async()=>{if(!isConflict())return;if(!confirm('Eliminare la bozza cifrata locale e usare la versione pubblicata?'))return;draft=null;await storeLocal();updateArchiveUI();});
+$('discard-draft').addEventListener('click',async()=>{if(!draft||session)return;if(!confirm('Eliminare definitivamente la bozza cifrata locale non pubblicata?'))return;draft=null;await storeLocal();updateArchiveUI();msg('auth-message','Bozza locale eliminata.');});
+$('archive-import').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||session||!beginWork())return;try{if(f.size>MAX_ENVELOPE+2048)throw Error();const env=checkEnvelope(JSON.parse(await f.text()));if(draft&&!sameEnvelope(draft.envelope,env))throw Error('Bozza già presente.');draft={base:sameEnvelope(published,env)?published.iv:null,envelope:env};await storeLocal();updateArchiveUI();msg('auth-message','Archivio cifrato importato. Inserisci la sua password.');}catch{msg('auth-message','File non valido o bozza locale già presente.',true);}finally{endWork();}});
+$('download-encrypted').addEventListener('click',()=>{if(!session||!draft)return;const url=URL.createObjectURL(new Blob([JSON.stringify(draft.envelope)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=ARCHIVE_NAME;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);msg('settings-feedback','File cifrato preparato. Carica soltanto '+ARCHIVE_NAME+' su GitHub e conferma il commit.');});
+$('persist-area').addEventListener('click',async()=>{let granted=false;try{granted=await navigator.storage?.persist?.();}catch{}msg('offline-state',granted?'Protezione dallo svuotamento automatico concessa dal browser.':'Il browser non ha concesso la persistenza. La copia locale può essere rimossa.');});
+let offlineWorkerReady=false;
+async function setupOffline(){if(!('serviceWorker' in navigator)){msg('offline-state','Offline non supportato da questo browser.');return;}try{const reg=await navigator.serviceWorker.register('./area-gestori-sw-r8.js',{scope:'./prova-area-gestori.html'});function report(){offlineWorkerReady=!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL.endsWith('/area-gestori-sw-r8.js');msg('offline-state',offlineWorkerReady?'Pagina disponibile offline. Per accedere serve una copia cifrata locale e la password.':'Preparazione pagina offline…');}navigator.serviceWorker.addEventListener('controllerchange',report);report();if(reg.active)report();}catch{msg('offline-state','Impossibile preparare la pagina offline.');}}
+async function sanitizePhoto(file){if(!file||!file.type.startsWith('image/')||file.size>30*1024*1024)throw Error('Scegli una foto valida fino a 30 MB.');const url=URL.createObjectURL(file),img=new Image();try{img.src=url;await img.decode();if(!img.width||!img.height)throw Error('Foto non leggibile.');const scale=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);let blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92));if(!blob||blob.size>6*1024*1024)throw Error('Foto troppo grande.');return {type:'image/jpeg',data:b64(new Uint8Array(await blob.arrayBuffer()))};}finally{URL.revokeObjectURL(url);img.src='';}}
 
+window.addEventListener('pagehide',lockArchive);
+let lastInteraction=Date.now(); for(const event of ['pointerdown','keydown','touchstart'])document.addEventListener(event,()=>{lastInteraction=Date.now();},{passive:true});setInterval(()=>{if(session&&Date.now()-lastInteraction>300000)lockArchive();},15000);
+initArchive();setupOffline();
 </script>
 </body></html>

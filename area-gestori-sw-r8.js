@@ -1,0 +1,5 @@
+'use strict';
+const CACHE='la-pineta-gestori-page-r8', PAGE=new URL('./prova-area-gestori.html',self.location.href).href;
+self.addEventListener('install',event=>event.waitUntil((async()=>{const response=await fetch(PAGE+'?r=8',{cache:'reload'});if(!response.ok)throw Error('Pagina non disponibile');await (await caches.open(CACHE)).put(PAGE,response);await self.skipWaiting();})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('la-pineta-gestori-page-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
+self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.mode!=='navigate'||url.origin!==self.location.origin||url.pathname!==new URL(PAGE).pathname)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const res=await fetch(event.request);if(res.ok){await cache.put(PAGE,res.clone());return res;}}catch{}return await cache.match(PAGE)||Response.error();})());});
