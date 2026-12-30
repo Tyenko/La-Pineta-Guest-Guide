@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta http-equiv="Cache-Control" content="no-store">
-<title>La Pineta · Area gestori — Prova temporanea</title>
+<title>La Pineta · Area gestori — Prova 2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142637;background:#f8f6f1;font:16px/1.5 system-ui,sans-serif}
 header{background:#142637;color:#f8e1a4;padding:22px max(20px,calc((100% - 760px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}header strong{font:italic 35px Georgia,serif;white-space:nowrap}header span{font-size:14px;color:#fff4da;text-align:right}
@@ -19,7 +19,7 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 </style>
 </head>
 <body>
-<header><strong>La Pineta</strong><span>Area gestori<br>Prova temporanea</span></header>
+<header><strong>La Pineta</strong><span>Area gestori<br>Prova 2</span></header>
 <main>
 <h1>Utenze e contatori</h1>
 <p class="notice">Prova pubblica temporanea, non autenticata. Il POD e le immagini selezionate restano nella pagina del tuo dispositivo finché non scegli di condividerli. Nessun dato o foto della struttura è pubblicato qui. Usa foto di prova e cancella i dati al termine.</p>
@@ -29,10 +29,12 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 </section>
 <section>
 <h2>Energia elettrica</h2><p>Octopus Energy · E-Distribuzione</p>
-<label for="pod">Codice POD</label><input id="pod" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="15" placeholder="Inserisci il POD per la prova">
-<div class="actions"><a id="sms" class="action" aria-disabled="true" tabindex="-1">Verifica tramite SMS</a><button type="button" class="primary" id="website" disabled>Copia POD e apri il sito</button></div>
-<small>SMS: il messaggio viene predisposto, ma lo invii tu. Sito: incolla il POD dopo l'apertura e completa la verifica antirobot.</small>
-<div id="pod-status" class="status" role="status"></div><a id="manual-link" class="action" href="https://www.e-distribuzione.it/interruzione-corrente-primo.html" target="_blank" rel="noopener noreferrer" hidden>Apri il sito E-Distribuzione</a>
+<label for="pod">Codice POD</label><input id="pod" type="text" inputmode="text" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="60" placeholder="IT001E… (14 o 15 caratteri)" aria-describedby="pod-validity">
+<div id="pod-validity" class="status" role="status">Inserisci il POD della fornitura.</div>
+<div class="actions"><button type="button" id="copy-pod">Copia POD</button><button type="button" id="select-pod">Seleziona POD</button><a id="sms" class="action" href="sms:3202041500">Verifica tramite SMS</a><button type="button" class="primary" id="website">Copia POD e apri il sito</button></div>
+<div id="pod-status" class="status" role="status" aria-live="polite"></div>
+<a id="manual-link" class="action" href="https://www.e-distribuzione.it/interruzione-corrente-primo.html" rel="noreferrer">Apri E-Distribuzione (senza copia)</a>
+<small>Se la copia automatica è bloccata dal telefono: premi Seleziona POD, tieni premuto sul codice, scegli Copia e apri E-Distribuzione. Per gli SMS, invia il solo POD a 320 2041500: la pagina non invia SMS autonomamente.</small>
 </section>
 <section class="meter" data-type="electric">
 <h2>Contatore elettrico</h2><label for="electric-photo">Foto del contatore / ubicazione</label><input id="electric-photo" type="file" accept="image/*" class="photo">
@@ -62,36 +64,59 @@ const labels={
  es:{electric:'La Pineta — Contador eléctrico. Aquí tiene una foto para localizarlo.',water:'La Pineta — Contador de agua. Aquí tiene una foto para localizarlo.'},
  pl:{electric:'La Pineta — Licznik energii elektrycznej. Oto zdjęcie ułatwiające jego odnalezienie.',water:'La Pineta — Wodomierz. Oto zdjęcie ułatwiające jego odnalezienie.'}
 };
-const pod=byId('pod'),sms=byId('sms'),website=byId('website'),status=byId('pod-status'),manualLink=byId('manual-link');
+const pod=byId('pod'),sms=byId('sms'),website=byId('website'),status=byId('pod-status'),validity=byId('pod-validity'),copyPod=byId('copy-pod'),selectPod=byId('select-pod');
 const valid=s=>/^IT001E[0-9]{8,9}$/.test(s);
+const normalize=s=>s.replace(/[\s\u200b-\u200f\ufeff]/g,'').replace(/^\*+|\*+$/g,'').toUpperCase();
 function phoneLink(p,ua=navigator.userAgent){
  const apple=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
  return 'sms:3202041500'+(apple?'&':'?')+'body='+encodeURIComponent(p);
 }
 function refresh(){
- pod.value=pod.value.replace(/\s/g,'').toUpperCase();
- const ok=valid(pod.value); website.disabled=!ok;sms.setAttribute('aria-disabled',String(!ok));
- if(ok){sms.href=phoneLink(pod.value);sms.tabIndex=0}else{sms.removeAttribute('href');sms.tabIndex=-1}
- status.textContent=''; manualLink.hidden=true;
+ pod.value=normalize(pod.value);
+ const ok=valid(pod.value);
+ sms.href=ok?phoneLink(pod.value):'sms:3202041500';
+ validity.textContent=ok?'✓ POD valido ('+pod.value.length+' caratteri).':pod.value?'POD non ancora valido: '+pod.value.length+' caratteri. Inserisci IT001E seguito da 8 o 9 cifre.':'Inserisci il POD della fornitura.';
+ validity.classList.toggle('error',!!pod.value&&!ok);
+ status.textContent='';
+ return ok;
 }
 pod.addEventListener('input',refresh);
-async function copyText(s){
- try{ if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(s);return true;} }catch{}
- const w=document.createElement('textarea');w.value=s;w.style.position='fixed';w.style.opacity='0';document.body.appendChild(w);w.focus();w.select();
- let ok=false;try{ok=document.execCommand('copy')}catch{}w.remove();return ok;
+pod.addEventListener('change',refresh);
+function selectCurrent(){pod.focus();pod.select();try{pod.setSelectionRange(0,pod.value.length);}catch{}}
+function requirePod(){
+ const ok=refresh();
+ if(!ok){pod.focus();status.textContent='Inserisci un POD valido per continuare.';status.classList.add('error');}
+ return ok;
 }
-website.addEventListener('click',async()=>{
- if(!valid(pod.value))return;
- website.disabled=true;
- try{
-   const copied=await copyText(pod.value);
-   if(!copied){pod.focus();pod.select();status.textContent='Copia automatica non disponibile: copia manualmente il POD selezionato.';manualLink.hidden=false;return;}
-   status.textContent='POD copiato. Apri il campo sul sito e incollalo.';
-   // Only navigate after successful copying; no POD is appended to the destination.
-   manualLink.hidden=false;
-   window.location.assign(SITE);
- }finally{website.disabled=!valid(pod.value);}
+function legacyCopy(s,field){
+ let w=field;
+ if(!w){w=document.createElement('textarea');w.value=s;w.style.position='fixed';w.style.left='0';w.style.top='0';w.style.opacity='0';document.body.appendChild(w);}
+ w.focus();w.select();try{w.setSelectionRange(0,w.value.length)}catch{}
+ let ok=false;try{ok=document.execCommand('copy')}catch{}
+ if(!field)w.remove();return ok;
+}
+async function copyText(s,field){
+ // Try synchronous selection/copy during the tap; then the secure clipboard API.
+ if(legacyCopy(s,field))return true;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s);return true;}}catch{}
+ return false;
+}
+selectPod.addEventListener('click',()=>{
+ if(!requirePod())return;selectCurrent();status.classList.remove('error');status.textContent='POD selezionato. Tieni premuto sul codice e scegli Copia.';
 });
+sms.addEventListener('click',event=>{if(!requirePod())event.preventDefault();else{status.classList.remove('error');status.textContent='Se non si apre l’app SMS, copia il POD e invialo al 320 2041500.';}});
+async function doCopy(openSite){
+ if(!requirePod())return;
+ copyPod.disabled=true;website.disabled=true;
+ try{
+   const copied=await copyText(pod.value,pod);
+   if(!copied){selectCurrent();status.classList.add('error');status.textContent='Il browser non consente la copia automatica. Tieni premuto sul POD selezionato, scegli Copia, poi premi Apri E-Distribuzione.';return;}
+   status.classList.remove('error');status.textContent='✓ POD copiato. Puoi incollarlo sul sito E-Distribuzione.';
+   if(openSite)window.location.assign(SITE);
+ }finally{copyPod.disabled=false;website.disabled=false;}
+}
+copyPod.addEventListener('click',()=>doCopy(false));
+website.addEventListener('click',()=>doCopy(true));
 for(const section of document.querySelectorAll('.meter')){
  let file=null,objectUrl=null;
  const input=section.querySelector('.photo'),img=section.querySelector('img'),download=section.querySelector('.download'),share=section.querySelector('.share'),copy=section.querySelector('.copy-caption'),feedback=section.querySelector('.status');
