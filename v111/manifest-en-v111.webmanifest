@@ -1,0 +1,59 @@
+{
+  "id": "./",
+  "name": "La Pineta · Guest Guide",
+  "short_name": "La Pineta",
+  "lang": "en",
+  "description": "Guida ospiti di Casa Vacanze La Pineta, Pula.",
+  "start_url": "./?appLang=en",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcfaf6",
+  "theme_color": "#12283d",
+  "icons": [
+    {
+      "src": "app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/manifest-en-v111.webmanifest",
+      "id": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/"
+    },
+    {
+      "platform": "webapp",
+      "url": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/manifest-it-v111.webmanifest",
+      "id": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/"
+    },
+    {
+      "platform": "webapp",
+      "url": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/manifest-de-v111.webmanifest",
+      "id": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/"
+    },
+    {
+      "platform": "webapp",
+      "url": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/manifest-fr-v111.webmanifest",
+      "id": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/"
+    },
+    {
+      "platform": "webapp",
+      "url": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/manifest-es-v111.webmanifest",
+      "id": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/"
+    },
+    {
+      "platform": "webapp",
+      "url": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/manifest-pl-v111.webmanifest",
+      "id": "https://tyenko.github.io/La-Pineta-Guest-Guide/v111/"
+    }
+  ],
+  "prefer_related_applications": false
+}
