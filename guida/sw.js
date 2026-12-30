@@ -1,9 +1,12 @@
-/* La Pineta V120. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
-const CACHE = 'pineta-guida-core-120';
+/* La Pineta V121. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
+const CACHE = 'pineta-guida-core-121';
 const BASE = new URL('./',self.location.href);
 const PAGE = new URL('index.html',BASE).href;
-const INTEGRITY = "sha256-Ic81Gx4DR2wNP+JCkZcAXiw31lCUkxN/42+Ydya0JUQ=";
+const INTEGRITY = "sha256-7VnkuxQ0OkncspNPk7kZqH4GwPB8M6IM9eSdbFpE2lg=";
+const MANAGER_PAGE = new URL("gestori.html",BASE).href;
+const MANAGER_INTEGRITY = "sha256-/dTSHEqbQ/PkxWWhSdOrobR14fvUAN+FvQzx/qcSNXI=";
 const EXTRA = [
+  "gestori.html",
   "app-icon-192.png",
   "app-icon-512.png",
   "favicon.ico?v=113",
@@ -58,7 +61,7 @@ function ensurePage(){
 async function loadExtra(key){
  const existing=await caches.match(key,{cacheName:CACHE});
  if(existing?.ok)return existing;
- const response=await fetch(new Request(key,{cache:'default'}));
+ const response=await fetch(new Request(key,key===MANAGER_PAGE?{cache:'reload',integrity:MANAGER_INTEGRITY}:{cache:'default'}));
  if(response.ok){try{const c=await caches.open(CACHE);await c.put(key,response.clone());}catch{}}
  return response;
 }
