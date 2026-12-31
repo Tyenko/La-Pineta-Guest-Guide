@@ -287,13 +287,15 @@ function applySettings(){
 }
 function showAuth(stage){authStage=stage;authForm.hidden=false;editForm.hidden=true;photoForm.hidden=true;passwordInput.value='';byId('settings-auth-error').textContent='';byId('settings-auth-text').textContent=stage===1?'Prima verifica: conferma il PIN per accedere alle modifiche.':'Seconda verifica: inserisci nuovamente il PIN per salvare tutte le modifiche.';byId('settings-auth-confirm').textContent=stage===1?'Accedi alle modifiche':'Conferma salvataggio';if(settingsDlg.open)passwordInput.focus();}
 function cancelSettings(){pendingSettings=null;pendingPhoto=null;authStage=1;passwordInput.value='';editForm.reset();photoForm.reset();settingsDlg.close();}
+function editorBlocked(message){msg('settings-feedback',message,true);byId('settings-feedback').scrollIntoView({block:'center',behavior:'smooth'});return false;}
+function canOpenEditor(){if(!ADMIN||!session||!sessionKey||!accessValid())return editorBlocked('Sessione amministrativa non disponibile. Torna ai gestori e accedi nuovamente all’amministrazione.');if(isConflict())return editorBlocked('È disponibile un’altra versione su GitHub. Risolvi la bozza in conflitto dal pannello Amministrazione prima di modificare.');return true;}
 function openEditor(mode){
- if(!ADMIN||!session||!sessionKey||!accessValid()||busy||isConflict())return;
+ if(!canOpenEditor())return;
  editMode=mode;pendingSettings=null;pendingPhoto=null;
  byId('settings-title').textContent=mode==='settings'?'Modifica utenze':mode==='electric'?'Contatore elettrico · Foto e note':'Contatore acqua · Foto e note';
  authForm.hidden=true;editForm.hidden=mode!=='settings';photoForm.hidden=mode==='settings';photoForm.reset();
- if(mode==='settings'){for(const [k,v] of Object.entries(settings))editForm.elements.namedItem(k).value=v;msg('settings-edit-error','');}else{byId('photo-notes').value=session.meterNotes[mode]||'';msg('photo-edit-error','');}
- settingsDlg.showModal();byId('settings-feedback').textContent='';
+ if(mode==='settings'){for(const [k,v] of Object.entries(settings))editForm.elements.namedItem(k).value=v;msg('settings-edit-error','');}else{byId('photo-notes').value=session.meterNotes?.[mode]||'';msg('photo-edit-error','');}
+ if(!settingsDlg.open)settingsDlg.showModal();msg('settings-feedback','');if(busy)msg(mode==='settings'?'settings-edit-error':'photo-edit-error','Sincronizzazione in corso. Puoi compilare il modulo; attendi prima di salvare.');
 }
 byId('edit-utilities').addEventListener('click',()=>openEditor('settings'));
 byId('electric-photo').addEventListener('click',()=>openEditor('electric'));
@@ -309,12 +311,12 @@ async function saveAdminPayload(next,token){
  await renderSession(clean);autoPublishRequested=true;return saved;
 }
 async function commitEditor(next,errorId){
- if(!ADMIN||!session||!settingsDlg.open||!beginWork())return;
+ if(!ADMIN||!session||!settingsDlg.open)return;if(!beginWork()){msg(errorId,'Operazione in corso. Attendi qualche secondo e premi di nuovo Salva e pubblica.',true);return;}
  const token=epoch;try{msg(errorId,'Salvataggio…');const saved=await saveAdminPayload(next,token);
  if(token!==epoch||!ADMIN)return;cancelSettings();msg('settings-feedback',saved?'Modifica cifrata salvata. Pubblicazione in corso…':'Modifica in memoria: scarica subito l’archivio cifrato.',!saved);
  }catch(err){msg(errorId,err.message||'Impossibile salvare.',true);}finally{endWork();}
 }
-photoForm.addEventListener('submit',async e=>{e.preventDefault();if(!ADMIN||!session||!beginWork())return;const token=epoch,mode=editMode;msg('photo-edit-error','Preparazione foto…');let next=null;
+photoForm.addEventListener('submit',async e=>{e.preventDefault();if(!ADMIN||!session)return;if(!beginWork()){msg('photo-edit-error','Operazione in corso. Attendi qualche secondo e riprova.',true);return;}const token=epoch,mode=editMode;msg('photo-edit-error','Preparazione foto…');let next=null;
  try{const file=byId('photo-file').files[0],notes=byId('photo-notes').value.trim();const p=file?await sanitizePhoto(file):session.photos[mode];if(token!==epoch||!ADMIN||!session||!settingsDlg.open||editMode!==mode||photoForm.hidden)return;next={...session,modified:new Date().toISOString(),photos:{...session.photos,[mode]:p},meterNotes:{...session.meterNotes,[mode]:notes}};}catch(err){msg('photo-edit-error',err.message||'Foto non leggibile.',true);}finally{endWork();}if(next)await commitEditor(next,'photo-edit-error');
 });
 function isHttps(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
@@ -353,7 +355,7 @@ function validatePayload(p){if(!p||p.version!==1||typeof p.modified!=='string'||
 function newPayload(){return {version:1,modified:new Date().toISOString(),settings:{...DEFAULT_SETTINGS},photos:{electric:null,water:null},guides:[]};}
 function selectedArchive(){return (!isConflict()&&draft?.envelope)||published;}
 function isConflict(){return !!(draft&&published&&!sameEnvelope(draft.envelope,published)&&draft.base!==published.iv);}
-function updateArchiveUI(){const env=selectedArchive();$('private-heading').hidden=!session;$('vault-locked').hidden=!!session;$('vault-content').hidden=!session;$('unlock-form').hidden=!deviceBox||!env||!!session;$('enroll-form').hidden=!!deviceBox||!published||!!session;$('create-form').hidden=!!deviceBox||!!published||!!draft||remoteStatus!=='missing'||!remoteChecked||!!session;$('admin-no-key').hidden=!!session||!!deviceBox||!!published||ADMIN||remoteStatus==='loading'||(remoteStatus==='missing'&&remoteChecked);$('admin-panel').hidden=!ADMIN||!session;$('admin-entry').hidden=ADMIN||!session;$('admin-exit').hidden=!ADMIN||!session;$('discard-admin-draft').hidden=!ADMIN||!isConflict();$('new-guide').disabled=!!isConflict()||!session||session.guides.length>=MAX_GUIDES;document.querySelectorAll('[data-admin-only]').forEach(e=>e.hidden=!ADMIN);document.querySelector('header span').textContent=ADMIN?'Amministrazione':'Area gestori';document.title=ADMIN?'La Pineta · Amministrazione gestori':'La Pineta · Area gestori';$('reset-device').hidden=true;$('archive-state').hidden=!ADMIN||!session;$('offline-state').hidden=!ADMIN||!session;$('select-remote').hidden=!ADMIN||!isConflict()||!!session;
+function updateArchiveUI(){const env=selectedArchive();$('private-heading').hidden=!session;$('vault-locked').hidden=!!session;$('vault-content').hidden=!session;$('unlock-form').hidden=!deviceBox||!env||!!session;$('enroll-form').hidden=!!deviceBox||!published||!!session;$('create-form').hidden=!!deviceBox||!!published||!!draft||remoteStatus!=='missing'||!remoteChecked||!!session;$('admin-no-key').hidden=!!session||!!deviceBox||!!published||ADMIN||remoteStatus==='loading'||(remoteStatus==='missing'&&remoteChecked);$('admin-panel').hidden=!ADMIN||!session;$('admin-entry').hidden=ADMIN||!session;$('admin-exit').hidden=!ADMIN||!session;$('discard-admin-draft').hidden=!ADMIN||!isConflict();$('new-guide').disabled=!session;document.querySelectorAll('[data-admin-only]').forEach(e=>e.hidden=!ADMIN);document.querySelector('header span').textContent=ADMIN?'Amministrazione':'Area gestori';document.title=ADMIN?'La Pineta · Amministrazione gestori':'La Pineta · Area gestori';$('reset-device').hidden=true;$('archive-state').hidden=!ADMIN||!session;$('offline-state').hidden=!ADMIN||!session;$('select-remote').hidden=!ADMIN||!isConflict()||!!session;
  let t=remoteStatus==='loading'?'Controllo archivio…':remoteStatus==='offline'?'Modalità offline':remoteStatus==='bad'?'Archivio online non disponibile o non valido':published?'Archivio disponibile':'Archivio non ancora pubblicato';if(env&&hasLocal)t+=' · Copia cifrata locale';msg('archive-state',t);if(deviceBox&&!env&&!ADMIN)msg('auth-message','L’archivio non è ancora disponibile. Attendi che l’amministratore lo pubblichi.');if(session&&ADMIN){msg('pending-note',isConflict()?'Attenzione: GitHub contiene un’altra versione. Scarica la bozza per conservarla oppure scartala prima di modificare.':draft?'Modifiche cifrate in attesa di pubblicazione.':pendingPublication?'Pubblicato su GitHub · distribuzione in corso.':'Archivio pubblicato aggiornato.');$('download-encrypted').disabled=!draft;$('publish-link').hidden=!draft||isConflict()||!remoteChecked;$('manual-publication').hidden=!draft;$('publish-auto').disabled=!draft||isConflict();$('github-connect').hidden=!!githubToken;$('github-disconnect').hidden=!githubToken;}}
 async function syncRemote(){remoteChecked=false;try{const c=new AbortController(),timer=setTimeout(()=>c.abort(),6500);let r;try{r=await fetch(ARCHIVE_URL.href+'?check='+Date.now(),{cache:'no-store',signal:c.signal,credentials:'omit'});}finally{clearTimeout(timer);}if(r.status===404){remoteStatus=published?'bad':'missing';remoteChecked=!published;}else if(r.ok){let e;try{const raw=await r.text();if(raw.length>MAX_ENVELOPE+2048)throw Error();e=checkEnvelope(JSON.parse(raw));}catch{remoteStatus='bad';updateArchiveUI();return;}remoteStatus='online';remoteChecked=true;if(pendingPublication&&published&&sameEnvelope(e,published)){pendingPublication=null;}else if(pendingPublication&&published&&pendingPublication.previous.includes(e.iv)){/* Pages is still serving an older deploy. Keep the GitHub-confirmed version. */}else{published=e;pendingPublication=null;}if(draft&&sameEnvelope(draft.envelope,published))draft=null;}else remoteStatus='offline';}catch{remoteStatus='offline';}await storeLocal();updateArchiveUI();}
 async function initArchive(){try{const data=await readLocal();if(data?.published)published=checkEnvelope(data.published);if(data?.pendingPublication&&published&&data.pendingPublication.iv===published.iv&&Array.isArray(data.pendingPublication.previous))pendingPublication={iv:published.iv,previous:data.pendingPublication.previous.filter(x=>typeof x==='string'&&x.length<=100).slice(0,32),at:Number(data.pendingPublication.at)||0};if(data?.draft?.envelope)draft={base:data.draft.base??null,envelope:checkEnvelope(data.draft.envelope)};if(data?.deviceBox)deviceBox=checkKeyBox(data.deviceBox);failCount=Number(data?.failCount)||0;retryAt=Number(data?.retryAt)||0;hasLocal=!!(published||draft);storageReady=true;}catch{}updateArchiveUI();await syncRemote();updateArchiveUI();await restoreAccess();}
@@ -473,14 +475,14 @@ for(const [lang,label] of Object.entries(GUIDE_LANGS)){
  const xl=element('label','Note');xl.htmlFor='guide-text-'+lang;const textarea=element('textarea');textarea.id='guide-text-'+lang;textarea.maxLength=GUIDE_TEXT_MAX;textarea.required=lang==='it';textarea.addEventListener('input',()=>updateGuideLangState(lang));
  details.append(tl,title,xl,textarea);if(lang==='it')$('guide-language-fields').append(tl,title,xl,textarea);else $('guide-other-languages').append(details);
 }
-function updateGuideLangState(lang){const title=$('guide-title-'+lang).value.trim(),text=$('guide-text-'+lang).value.trim();$('guide-state-'+lang).textContent=title&&text?'✓':title||text?' · incompleto':'';}
+function updateGuideLangState(lang){const state=$('guide-state-'+lang);if(!state)return;const title=$('guide-title-'+lang).value.trim(),text=$('guide-text-'+lang).value.trim();state.textContent=title&&text?'✓':title||text?' · incompleto':'';}
 function closeGuideEditor(){editingGuide=null;guideEditorForm.reset();if(guideEditor.open)guideEditor.close();}
 function openGuideEditor(id=null){
- if(!ADMIN||!session||!accessValid()||busy||isConflict())return;
- const g=id?session.guides.find(x=>x.id===id):null;if(id&&!g)return;if(!g&&session.guides.length>=MAX_GUIDES)return;
+ if(!canOpenEditor())return;
+ const g=id?session.guides.find(x=>x.id===id):null;if(id&&!g)return;if(!g&&session.guides.length>=MAX_GUIDES)return editorBlocked('Hai raggiunto il numero massimo di riquadri.');
  editingGuide=id;guideEditorForm.reset();$('guide-editor-title').textContent=g?'Modifica riquadro':'Nuovo riquadro';$('guide-photo').required=!g;$('guide-photo-hint').textContent=g?'Lascia vuoto per mantenere la foto attuale.':'Scegli una foto da inserire.';
  for(const lang of Object.keys(GUIDE_LANGS)){const t=g?.translations[lang];$('guide-title-'+lang).value=t?.title??'';$('guide-text-'+lang).value=t?.text??'';updateGuideLangState(lang);if(lang!=='it')$('guide-title-'+lang).closest('details').open=false;}
- $('optional-translations').open=false;msg('guide-editor-error','');guideEditor.showModal();
+ $('optional-translations').open=false;msg('guide-editor-error',busy?'Sincronizzazione in corso. Puoi compilare il modulo; attendi prima di salvare.':'');if(!guideEditor.open)guideEditor.showModal();
 }
 $('new-guide').addEventListener('click',()=>openGuideEditor());$('guide-editor-cancel').addEventListener('click',closeGuideEditor);guideEditor.addEventListener('cancel',e=>{e.preventDefault();closeGuideEditor();});
 async function sanitizeGuidePhoto(file){
@@ -489,7 +491,7 @@ async function sanitizeGuidePhoto(file){
 }
 async function persistGuides(guides,token){const saved=await saveAdminPayload({...session,modified:new Date().toISOString(),guides},token);if(token===epoch&&ADMIN)msg('settings-feedback',saved?'Riquadri salvati nell’archivio cifrato. Pubblicazione in corso…':'Riquadri in memoria: scarica subito l’archivio cifrato.',!saved);}
 guideEditorForm.addEventListener('submit',async e=>{
- e.preventDefault();if(!ADMIN||!session||!accessValid()||isConflict()||!beginWork())return;
+ e.preventDefault();if(!ADMIN||!session||!accessValid())return;if(isConflict()){msg('guide-editor-error','Conflitto con la versione pubblicata. Chiudi il modulo e controlla la pubblicazione.',true);return;}if(!beginWork()){msg('guide-editor-error','Operazione in corso. Attendi qualche secondo e riprova.',true);return;}
  const token=epoch,id=editingGuide;
  try{
   const translations={};for(const lang of Object.keys(GUIDE_LANGS)){const title=$('guide-title-'+lang).value.trim(),text=$('guide-text-'+lang).value.trim();if((title||text)&&(!title||!text)){ if(lang!=='it'){$('optional-translations').open=true;$('guide-title-'+lang).closest('details').open=true;}throw Error('Completa titolo e testo in '+GUIDE_LANGS[lang]+'.');}if(title&&text)translations[lang]={title,text};}
