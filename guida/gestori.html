@@ -101,7 +101,7 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 <div id="guide-language-fields" class="guide-language-fields"></div>
 <small>Compila nome e note in italiano. Scegli la lingua quando condividi.</small><details id="optional-translations" class="guide-language-fields"><summary>Traduzioni già disponibili (facoltative)</summary><div id="guide-other-languages"></div></details>
 <div id="guide-editor-error" class="status error" role="alert"></div><div class="dialog-actions"><button type="button" id="guide-editor-cancel">Annulla</button><button type="submit" class="primary">Salva e pubblica</button></div></form></section>
-<dialog id="guide-share-dialog" class="settings-dialog" aria-labelledby="guide-share-title"><h2 id="guide-share-title">Condividi guida</h2><p id="guide-language-label"><strong>Scegli la lingua del destinatario</strong></p><div id="guide-language-buttons" class="share-language-grid" role="group" aria-labelledby="guide-language-label"></div><select id="guide-share-language" hidden aria-label="Lingua del destinatario"></select><div id="guide-translation" class="guide-language-fields" hidden><label for="translated-title">Nome nella lingua selezionata</label><input id="translated-title" maxlength="100"><label for="translated-notes">Note nella lingua selezionata</label><textarea id="translated-notes" maxlength="2000"></textarea><div class="actions"><button type="button" id="translate-notes">Traduci automaticamente</button><button type="button" id="preview-translation" class="primary">Aggiorna anteprima</button></div><small>Controlla la traduzione prima dell’invio. Se il browser non può tradurre, inserisci o incolla il testo tradotto.</small></div><img id="guide-share-preview" class="guide-share-preview" alt="Anteprima della guida da condividere" hidden><div id="guide-share-status" class="status" role="status"></div><div class="dialog-actions"><button type="button" id="guide-share-cancel">Chiudi</button><button type="button" id="guide-share-send" class="primary" disabled>Condividi immagine</button></div><a id="guide-share-download" class="action full" download="la-pineta-guida.jpg" hidden style="margin-top:8px">Scarica immagine</a></dialog>
+<dialog id="guide-share-dialog" class="settings-dialog" aria-labelledby="guide-share-title"><h2 id="guide-share-title">Condividi guida</h2><p id="guide-language-label"><strong>Scegli la lingua del destinatario</strong></p><div id="guide-language-buttons" class="share-language-grid" role="group" aria-labelledby="guide-language-label"></div><select id="guide-share-language" hidden aria-label="Lingua del destinatario"></select><div id="guide-translation" class="guide-language-fields" hidden><label for="translated-title">Nome nella lingua selezionata</label><input id="translated-title" maxlength="100"><label for="translated-notes">Note nella lingua selezionata</label><textarea id="translated-notes" maxlength="2000"></textarea><div class="actions"><button type="button" id="translate-notes">Traduci automaticamente</button><button type="button" id="preview-translation" class="primary">Aggiorna anteprima</button></div><small>Se la traduzione automatica non è disponibile, inserisci o incolla il testo nella lingua scelta.</small></div><img id="guide-share-preview" class="guide-share-preview" alt="Anteprima della guida da condividere" hidden><div id="guide-share-status" class="status" role="status"></div><div class="dialog-actions"><button type="button" id="guide-share-cancel">Chiudi</button><button type="button" id="guide-share-send" class="primary" disabled>Condividi immagine</button></div><a id="guide-share-download" class="action full" download="la-pineta-guida.jpg" hidden style="margin-top:8px">Scarica immagine</a></dialog>
 <dialog id="share-language-dialog" aria-labelledby="share-language-title">
 <h2 id="share-language-title">Condividi foto</h2><p>Scegli la lingua del destinatario.</p>
 <div class="share-language-grid" id="share-language-options"><button type="button" class="share-language-option" data-share-lang="it" aria-pressed="true"><span class="flag flag-it"></span>Italiano</button><button type="button" class="share-language-option" data-share-lang="en" aria-pressed="false"><svg class="flag flag-en" viewBox="0 0 60 36" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" stroke-width="3"/><path d="M30 0V36M0 18H60" stroke="#fff" stroke-width="12"/><path d="M30 0V36M0 18H60" stroke="#c8102e" stroke-width="7"/></svg>English</button><button type="button" class="share-language-option" data-share-lang="fr" aria-pressed="false"><span class="flag flag-fr"></span>Français</button><button type="button" class="share-language-option" data-share-lang="de" aria-pressed="false"><span class="flag flag-de"></span>Deutsch</button><button type="button" class="share-language-option" data-share-lang="es" aria-pressed="false"><span class="flag flag-es"></span>Español</button><button type="button" class="share-language-option" data-share-lang="pl" aria-pressed="false"><span class="flag flag-pl"></span>Polski</button></div>
@@ -500,7 +500,7 @@ function validateGuides(value){
  });
 }
 const customGuides=$('custom-guides'),guideEditor=$('guide-editor'),guideEditorForm=$('guide-editor-form'),guideShare=$('guide-share-dialog'),guideLang=$('guide-share-language'),guidePreview=$('guide-share-preview'),guideDownload=$('guide-share-download'),guideSend=$('guide-share-send');
-let guideURLs=[],editingGuide=null,shareGuide=null,shareGenerated=null,shareURL=null,shareEpoch=0;
+let guideURLs=[],editingGuide=null,shareGuide=null,shareGenerated=null,shareURL=null,shareEpoch=0,translationController=null;
 function element(tag,text,cls){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;}
 function guideButton(label,action,cls){const b=element('button',label,cls);b.type='button';b.addEventListener('click',action);return b;}
 function clearGuides(){if(customGuides.contains(guideEditor))$('new-guide').insertAdjacentElement('afterend',guideEditor);for(const url of guideURLs)URL.revokeObjectURL(url);guideURLs=[];customGuides.replaceChildren();}
@@ -560,9 +560,9 @@ async function deleteGuide(id){if(!ADMIN||!session||isConflict()||busy)return;co
 function wrapCanvasText(ctx,text,maxWidth){const lines=[];for(const para of text.split('\n')){let line='';for(const word of para.split(/\s+/)){const trial=line?line+' '+word:word;if(ctx.measureText(trial).width<=maxWidth){line=trial;continue;}if(line){lines.push(line);line='';}let part='';for(const ch of word){if(part&&ctx.measureText(part+ch).width>maxWidth){lines.push(part);part='';}part+=ch;}line=part;}lines.push(line);}return lines;}
 async function makeShareImage(photo,t){
  const photoURL=URL.createObjectURL(photo),img=new Image();try{img.src=photoURL;await img.decode();const c=document.createElement('canvas'),ctx=c.getContext('2d'),W=1080,P=66,inner=W-P*2;
- ctx.font='600 55px Georgia, serif';const titleLines=wrapCanvasText(ctx,t.title,inner);ctx.font='36px system-ui, sans-serif';const bodyLines=wrapCanvasText(ctx,t.text,inner);
+ ctx.font='600 55px Georgia, serif';const titleLines=wrapCanvasText(ctx,t.title,inner);ctx.font='36px system-ui, sans-serif';const bodyLines=t.text.trim()?wrapCanvasText(ctx,t.text,inner):[];
  const scale=Math.min(inner/img.naturalWidth,900/img.naturalHeight),pw=Math.round(img.naturalWidth*scale),ph=Math.round(img.naturalHeight*scale);
- const photoY=144+titleLines.length*69+28,bodyY=photoY+ph+58,H=bodyY+bodyLines.length*51+95;c.width=W;c.height=H;
+ const photoY=144+titleLines.length*69+28,bodyY=photoY+ph+58,H=bodyLines.length?bodyY+bodyLines.length*51+95:photoY+ph+115;c.width=W;c.height=H;
  ctx.fillStyle='#fbf8ef';ctx.fillRect(0,0,W,H);ctx.fillStyle='#142637';ctx.fillRect(0,0,W,110);ctx.fillStyle='#f8e1a4';ctx.font='italic 55px Georgia, serif';ctx.textAlign='center';ctx.fillText('La Pineta',W/2,72);
  ctx.textAlign='left';ctx.fillStyle='#142637';ctx.font='600 55px Georgia, serif';titleLines.forEach((line,i)=>ctx.fillText(line,P,180+i*69));
  ctx.fillStyle='#e7e2d5';ctx.fillRect(P,photoY,inner,ph);ctx.drawImage(img,(W-pw)/2,photoY,pw,ph);
@@ -572,57 +572,65 @@ async function makeShareImage(photo,t){
  }finally{URL.revokeObjectURL(photoURL);}
 }
 function releaseSharedImage(){if(shareURL)URL.revokeObjectURL(shareURL);shareURL=null;shareGenerated=null;guidePreview.removeAttribute('src');guidePreview.hidden=true;guideDownload.removeAttribute('href');guideDownload.hidden=true;guideSend.disabled=true;}
-function closeGuideShare(){shareEpoch++;shareGuide=null;releaseSharedImage();$('translated-title').value='';$('translated-notes').value='';$('guide-translation').hidden=true;if(guideShare.open)guideShare.close();}
+function cancelGuideTranslation(){translationController?.abort();translationController=null;$('translate-notes').disabled=false;}
+function closeGuideShare(){shareEpoch++;cancelGuideTranslation();shareGuide=null;releaseSharedImage();$('translated-title').value='';$('translated-notes').value='';$('guide-translation').hidden=true;if(guideShare.open)guideShare.close();}
 async function prepareSharedImage(){
  const data=shareGuide,lang=guideLang.value,token=++shareEpoch;releaseSharedImage();if(!data||!data.translations[lang]||!session||!accessValid())return;
  msg('guide-share-status','Preparazione immagine…');
- try{const t=data.translations[lang],file=await makeShareImage(data.photo,data.demoWarnings?{...t,text:t.text+"\n\n"+data.demoWarnings[lang]}:t);if(token!==shareEpoch||!guideShare.open||!session||!accessValid())return;
- shareGenerated=file;shareURL=URL.createObjectURL(file);guidePreview.src=shareURL;guidePreview.hidden=false;guideDownload.href=shareURL;guideDownload.hidden=false;guideSend.disabled=false;msg('guide-share-status','Foto e testo sono uniti in una sola immagine.');
+ try{const t=data.translations[lang],file=await makeShareImage(data.photo,data.demoWarnings?{...t,text:[t.text,data.demoWarnings[lang]].filter(Boolean).join("\n\n")}:t);if(token!==shareEpoch||!guideShare.open||!session||!accessValid())return;
+ shareGenerated=file;shareURL=URL.createObjectURL(file);guidePreview.src=shareURL;guidePreview.hidden=false;guideDownload.href=shareURL;guideDownload.hidden=false;guideSend.disabled=false;msg('guide-share-status',t.text?'Foto, titolo e note pronti nella lingua scelta.':'Foto e titolo pronti nella lingua scelta.');
  }catch(err){if(token===shareEpoch)msg('guide-share-status','Non è stato possibile generare la guida.',true);}
 }
 function selectGuideLanguage(){
  if(!shareGuide||!session||!accessValid())return;
- ++shareEpoch;releaseSharedImage();
+ ++shareEpoch;cancelGuideTranslation();releaseSharedImage();
  const lang=guideLang.value,t=shareGuide.translations[lang];
  $('guide-language-buttons').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
- $('guide-translation').hidden=lang==='it';
+ $('guide-translation').hidden=lang==='it'||!!t;
  $('translated-title').value=t?.title||shareGuide.titles?.[lang]||'';
  $('translated-notes').value=t?.text||'';
  if(t){prepareSharedImage();return;}
- msg('guide-share-status','Traduci le note oppure inserisci il testo nella lingua scelta.');
- if(typeof Translator!=='undefined'&&!$('translate-notes').disabled)translateGuideNotes();
+ $('guide-translation').hidden=true;translateGuideNotes();
 }
 function openGuideShare(data){if(!session||!accessValid())return;closeGuideShare();shareGuide={...data,translations:{...data.translations}};guideLang.replaceChildren();$('guide-language-buttons').replaceChildren();for(const [code,label] of Object.entries(GUIDE_LANGS)){const option=element('option',label);option.value=code;guideLang.append(option);const button=element('button',({it:'🇮🇹',en:'🇬🇧',fr:'🇫🇷',de:'🇩🇪',es:'🇪🇸',pl:'🇵🇱'})[code]+' '+label,'share-language-option');button.type='button';button.dataset.lang=code;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{guideLang.value=code;selectGuideLanguage();});$('guide-language-buttons').append(button);}guideLang.value='it';guideShare.showModal();guideShare.scrollTop=0;selectGuideLanguage();}
 function openMeterGuide(m){
  const type=m===electric?'electric':'water',titles=m===electric?{it:'Contatore elettrico',en:'Electricity meter',fr:'Compteur électrique',de:'Stromzähler',es:'Contador eléctrico',pl:'Licznik energii elektrycznej'}:{it:'Contatore acqua',en:'Water meter',fr:'Compteur d’eau',de:'Wasserzähler',es:'Contador de agua',pl:'Wodomierz'};
- const notes=session.meterNotes[type],translations={};
- for(const lang of Object.keys(GUIDE_LANGS)){if(!notes||lang==='it')translations[lang]={title:titles[lang],text:notes|| (m.isDemo?m.demoCaptions:m.captions)[lang].replace(/^La Pineta — /,'')};}
- openGuideShare({photo:m.photo,translations,titles,demoWarnings:notes&&m.isDemo?m.demoCaptions:null});
+ const notes=(session.meterNotes[type]||'').trim(),translations={};
+ for(const lang of Object.keys(GUIDE_LANGS)){if(!notes||lang==='it')translations[lang]={title:titles[lang],text:notes};}
+ openGuideShare({photo:m.photo,translations,titles,demoWarnings:m.isDemo?m.demoCaptions:null});
 }
 guideLang.addEventListener('change',selectGuideLanguage);
-for(const id of ['translated-title','translated-notes'])$(id).addEventListener('input',()=>{++shareEpoch;releaseSharedImage();msg('guide-share-status','Aggiorna l’anteprima per condividere.');});
+for(const id of ['translated-title','translated-notes'])$(id).addEventListener('input',()=>{++shareEpoch;cancelGuideTranslation();releaseSharedImage();msg('guide-share-status','Aggiorna l’anteprima per condividere.');});
 $('preview-translation').addEventListener('click',()=>{
  if(!shareGuide||!session||!accessValid()||guideLang.value==='it')return;
  const title=$('translated-title').value.trim(),text=$('translated-notes').value.trim();
- if(!title||!text||title.length>100||text.length>2000){msg('guide-share-status','Completa nome e note nella lingua selezionata.',true);return;}
+ if(!title||(shareGuide.translations.it.text.trim()&&!text)||title.length>100||text.length>2000){msg('guide-share-status','Completa nome e note nella lingua selezionata.',true);return;}
  shareGuide.translations[guideLang.value]={title,text};prepareSharedImage();
 });
 async function translateGuideNotes(){
- const data=shareGuide,lang=guideLang.value,token=++shareEpoch;releaseSharedImage();
+ const data=shareGuide,lang=guideLang.value,token=++shareEpoch;cancelGuideTranslation();releaseSharedImage();
  if(!data||lang==='it'||!session||!accessValid())return;
+ const controller=new AbortController();translationController=controller;
  const button=$('translate-notes');button.disabled=true;let translator;
+ const current=()=>token===shareEpoch&&guideShare.open&&session&&accessValid()&&!controller.signal.aborted;
+ msg('guide-share-status','Traduzione automatica in corso…');
  try{
   if(typeof Translator==='undefined')throw Error('Traduzione automatica non supportata.');
   const config={sourceLanguage:'it',targetLanguage:lang};
   if(await Translator.availability(config)==='unavailable')throw Error('Lingua non disponibile.');
-  msg('guide-share-status','Preparazione traduzione sul dispositivo…');
-  translator=await Translator.create(config);
-  const title=data.titles?.[lang]||await translator.translate(data.translations.it.title),text=await translator.translate(data.translations.it.text);
-  if(token!==shareEpoch||!guideShare.open||!session||!accessValid())return;
+  if(!current())return;
+  translator=await Translator.create({...config,signal:controller.signal});
+  if(!current())return;
+  const title=data.titles?.[lang]||await translator.translate(data.translations.it.title,{signal:controller.signal});
+  const text=data.translations.it.text.trim()?await translator.translate(data.translations.it.text,{signal:controller.signal}):'';
+  if(!current())return;
+  if(!title.trim()||(data.translations.it.text.trim()&&!text.trim()))throw Error('Traduzione incompleta.');
+  data.translations[lang]={title:title.trim(),text:text.trim()};
   $('translated-title').value=title;$('translated-notes').value=text;
-  msg('guide-share-status','Controlla il testo tradotto, poi aggiorna l’anteprima.');
- }catch{if(token===shareEpoch)msg('guide-share-status','Traduzione automatica non disponibile su questo dispositivo. Inserisci o incolla la traduzione.',true);}
- finally{translator?.destroy();button.disabled=false;}
+  $('guide-translation').hidden=true;
+  await prepareSharedImage();
+ }catch{if(current()){$('guide-translation').hidden=false;msg('guide-share-status','Traduzione automatica non disponibile su questo dispositivo. Inserisci o incolla la traduzione.',true);}}
+ finally{try{translator?.destroy();}catch{}if(translationController===controller){translationController=null;button.disabled=false;}}
 }
 $('translate-notes').addEventListener('click',translateGuideNotes);
 $('guide-share-cancel').addEventListener('click',closeGuideShare);guideShare.addEventListener('cancel',e=>{e.preventDefault();closeGuideShare();});
