@@ -1,10 +1,10 @@
 /* La Pineta V121. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
-const CACHE = 'pineta-guida-core-121-gestori6';
+const CACHE = 'pineta-guida-core-121-gestori7';
 const BASE = new URL('./',self.location.href);
 const PAGE = new URL('index.html',BASE).href;
 const INTEGRITY = "sha256-WLdsejsrNYDotCSlt/8RjGtjVBC81VJ0vE5FZzX3xdg= sha256-0hLcY47+I9K2NLzJboiLwA7JBM/aKLjdE1OhORVEBTo=";
 const MANAGER_PAGE = new URL("gestori.html",BASE).href;
-const MANAGER_INTEGRITY = "sha256-hbw/YQeXXZbr1FA7x/2FHuX52vqvkS5mH2jiM/he/SM= sha256-y3+wl9prEus7ZLZuT4tyMFg8OS+kuBzNjqvt1gW1MAE=";
+const MANAGER_INTEGRITY = "sha256-iBw8wKwa2lgrRTIXh1VUyb9oJrtxK8y5Vm8gKARhE8o= sha256-CV4pApfDKgJ0+aE7sYCt4S3VMlMJe5oxNPW/K7pZzGM=";
 const EXTRA = [
   "gestori.html",
   "app-icon-192.png",
