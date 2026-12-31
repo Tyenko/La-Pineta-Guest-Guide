@@ -440,7 +440,7 @@ Vi auguriamo un soggiorno piacevole e rilassante.</p></section>
 </dialog>
 <aside class="install-toast" id="install-toast" hidden role="region" aria-labelledby="install-toast-title">
 <div class="install-toast-head"><img src="app-icon-192.png" alt=""><div><strong id="install-toast-title">Porta La Pineta sempre con te</strong><p id="install-toast-description">Installa la guida sul tuo telefono e consultala anche senza Internet.</p></div></div>
-<p class="install-toast-status" id="install-toast-status" role="status" aria-live="polite"></p>
+<p class="install-toast-status" id="install-toast-status" role="status" aria-live="polite"></p><button type="button" class="install-toast-later" id="install-toast-retry" hidden></button>
 <p class="install-steps" id="install-toast-steps" hidden></p>
 <div class="install-toast-actions"><button type="button" class="install-toast-later" id="install-toast-later">Non ora</button><button type="button" class="install-toast-primary" id="install-toast-go">Installa la guida</button></div>
 </aside>
@@ -689,8 +689,9 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
   byId('guide-install-label').textContent=present?(installedText[lang]||installedText.en):waiting?(checkingText[lang]||checkingText.en):x[2];
   if(present)menuInstall.removeAttribute('aria-controls');else menuInstall.setAttribute('aria-controls','install-toast');
   byId('install-toast-title').textContent=x[0];byId('install-toast-description').textContent=x[1];
-  go.disabled=present||waiting||(canOffline&&state===3);
-  go.textContent=!steps.hidden?x[6]:canOffline&&state===3?t[3]:canOffline&&state===5?(retryText[lang]||retryText.en):x[2];
+   go.disabled=present||waiting;
+   go.textContent=!steps.hidden?x[6]:x[2];
+   const retry=byId('install-toast-retry');retry.hidden=!canOffline||state!==5||present;retry.textContent=retryText[lang]||retryText.en;
   byId('install-toast-later').textContent=x[3];steps.textContent=t[1]+' '+(firstLaunchText[lang]||firstLaunchText.en);
   byId('install-toast-status').textContent=t[state];
   if(present){toast.hidden=true;toast.classList.remove('manual');}
@@ -699,7 +700,7 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
   const t=texts[document.documentElement.lang]||texts.en;
   document.querySelector('#offline-title').textContent=t[0];document.querySelector('#offline-instructions').textContent=t[1]+' '+t[6];
   install.textContent=t[2];status.textContent=t[state];status.dataset.ready=String(state===4);
-  document.querySelector('#offline-details').hidden=installed();install.hidden=!promptEvent||installed()||checkingInstall||installationBusy||state!==4;
+  document.querySelector('#offline-details').hidden=installed();install.hidden=!promptEvent||installed()||checkingInstall||installationBusy;
   renderToast();maybeToast();
  }
  async function refreshInstalled(){
@@ -725,7 +726,7 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
   }
  }
  async function startNativeInstall(){
-  if(installed()||checkingInstall||installationBusy||!promptEvent||state!==4)return false;
+  if(installed()||checkingInstall||installationBusy||!promptEvent)return false;
   const p=promptEvent;promptEvent=null;installationBusy=true;render();
   try{
    await p.prompt();const choice=await p.userChoice;
@@ -734,6 +735,7 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
   return false;
  }
  byId('install-toast-later').addEventListener('click',dismiss);
+  byId('install-toast-retry').addEventListener('click',()=>{if(canOffline&&state===5&&!preparing){state=3;render();prepare();}});
  menuInstall.addEventListener('click',()=>{
   if(installed()||checkingInstall||installationBusy)return;
   const toggle=document.querySelector('.menu-toggle');
@@ -744,8 +746,6 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
  byId('install-toast-go').addEventListener('click',async()=>{
   if(installed()||checkingInstall||installationBusy)return;
   if(!steps.hidden){dismiss();return;}
-  if(canOffline&&state===3)return;
-  if(canOffline&&state===5){state=3;render();prepare();return;}
   if(promptEvent){if(await startNativeInstall())return;if(installed())return;}
   steps.hidden=false;renderToast();
  });
@@ -768,12 +768,14 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
  const guideScope=new URL('./',document.baseURI).href;
  const guidePath=new URL('./index.html',guideScope).href;
  const workerPath=new URL('./sw.js',guideScope).href;
- const cacheName='pineta-guida-core-120';
+ const cachePrefix='pineta-guida-core-';
  async function ready(reg){
   if(reg?.scope!==guideScope || reg.active?.scriptURL!==workerPath || reg.active?.state!=='activated')return false;
   if(navigator.serviceWorker.controller?.scriptURL!==workerPath)return false;
-  const cached=await caches.match(guidePath,{cacheName});
-  return !!cached && cached.ok;
+  // The service worker changes the cache identifier on each release. Do not pin it to an old version.
+  const names=(await caches.keys()).filter(name=>name.startsWith(cachePrefix));
+  for(const name of names){const cached=await caches.match(guidePath,{cacheName:name});if(cached?.ok)return true;}
+  return false;
  }
  function notifyWorker(){const ctrl=navigator.serviceWorker.controller;if(ctrl?.scriptURL===workerPath)ctrl.postMessage({type:'PINETA_ENSURE_OFFLINE_GUIDA'});}
  async function prepare(){
