@@ -1,12 +1,14 @@
-/* La Pineta V121. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
-const CACHE = 'pineta-guida-core-121-gestori13';
+/* La Pineta V122. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
+const CACHE = 'pineta-guida-core-122-gallery1';
 const BASE = new URL('./',self.location.href);
 const PAGE = new URL('index.html',BASE).href;
-const INTEGRITY = "sha256-WLdsejsrNYDotCSlt/8RjGtjVBC81VJ0vE5FZzX3xdg= sha256-0hLcY47+I9K2NLzJboiLwA7JBM/aKLjdE1OhORVEBTo=";
+const INTEGRITY = "sha256-8JLSWqlwrDogd5bY+GjRiMO03c1rbrkM8G6wBYTnUbo= sha256-wqlO4qAeBHjeUU0DrtL7ct55bdvRGY+nZzPr+wfIRKk=";
 const MANAGER_PAGE = new URL("gestori.html",BASE).href;
-const MANAGER_INTEGRITY = "sha256-F+PwXtn3BgyjujvIvSCHt3xhLhZRJC5ujH4q3/D0ccE= sha256-TQm2mnLlnY78CwHPzw48joFKEmPhjlCM3H++Ol7UEdU=";
+const MANAGER_INTEGRITY = "sha256-qW19f1weGCrw9NNasblgF+OdkiQtrvic/ZNTbR1Qm4k= sha256-g8ICszVOyIY72Q8ic05venqHj4uZcjtOBfORmg+X7+s=";
+const GALLERY = new URL('foto-casa.json',BASE).href;
 const EXTRA = [
   "gestori.html",
+  "foto-casa.json",
   "app-icon-192.png",
   "app-icon-512.png",
   "favicon.ico?v=113",
@@ -109,6 +111,7 @@ self.addEventListener('fetch',event=>{
    })());
    return;
  }
+ if(target.pathname===new URL(GALLERY).pathname){event.respondWith((async()=>{const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch(new Request(GALLERY,{cache:'no-store',signal:c.signal}));if(r.ok){try{const c=await caches.open(CACHE);await c.put(GALLERY,r.clone());}catch{}return r;}}catch{}finally{clearTimeout(timer);}return (await caches.match(GALLERY,{cacheName:CACHE}))||Response.error();})());return;}
  const key=allowed.get(target.pathname);
  if(key)event.respondWith((async()=>{try{return await loadExtra(key);}catch{return Response.error();}})());
 });
