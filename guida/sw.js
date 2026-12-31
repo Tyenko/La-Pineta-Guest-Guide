@@ -1,10 +1,10 @@
 /* La Pineta V122. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
-const CACHE = 'pineta-guida-core-122-gallery2-share';
+const CACHE = 'pineta-guida-core-122-gallery3-translations';
 const BASE = new URL('./',self.location.href);
 const PAGE = new URL('index.html',BASE).href;
 const INTEGRITY = "sha256-8JLSWqlwrDogd5bY+GjRiMO03c1rbrkM8G6wBYTnUbo= sha256-wqlO4qAeBHjeUU0DrtL7ct55bdvRGY+nZzPr+wfIRKk=";
 const MANAGER_PAGE = new URL("gestori.html",BASE).href;
-const MANAGER_INTEGRITY = "sha256-UuJnSbo4mStjdl6V/F0I0Q5fn2jIL/b4RITwUp9p/gE= sha256-jiQdKw+GHZ0hjDia0mBAl9u79MI+eYd8WiyzhGfQiEo=";
+const MANAGER_INTEGRITY = "sha256-gZYtO6XXUm+4G1S0brYsPrl1Y2J2HOxIeujW8DoFLpE= sha256-ZiWtTmSvZD9DnMA68tAEIy/fDpwXBpewUogZfyr2hbc=";
 const GALLERY = new URL('foto-casa.json',BASE).href;
 const EXTRA = [
   "gestori.html",
