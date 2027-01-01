@@ -97,7 +97,7 @@ button:disabled,a[aria-disabled=true]{opacity:.48;cursor:default;pointer-events:
 </div></main>
 <section hidden id="guide-editor" class="settings-dialog inline-editor" aria-labelledby="guide-editor-title">
 <h2 id="guide-editor-title">Nuovo riquadro</h2>
-<form id="guide-editor-form"><label for="guide-photo">Foto</label><input id="guide-photo" type="file" accept="image/*"><small id="guide-photo-hint" class="guide-photo-hint">Scegli una foto da inserire.</small>
+<form id="guide-editor-form"><label for="guide-photo">Foto</label><input id="guide-photo" type="file" accept="image/*"><small id="guide-photo-hint" class="guide-photo-hint">Scegli una foto da inserire.</small><button type="button" id="guide-remove-photo" aria-pressed="false" hidden>Rimuovi foto</button>
 <div id="guide-language-fields" class="guide-language-fields"></div>
 <small>Inserisci il nome e, se servono, le note in italiano. Salva e pubblica genera le traduzioni mancanti.</small><div class="status" id="guide-translation-count" role="status"></div><details id="optional-translations" class="guide-language-fields"><summary>Controlla o correggi le traduzioni</summary><div id="guide-other-languages"></div></details>
 <div id="guide-editor-error" class="status error" role="alert"></div><div class="dialog-actions"><button type="button" id="guide-editor-cancel">Annulla</button><button type="submit" class="primary">Salva e pubblica</button></div></form></section>
@@ -507,7 +507,7 @@ function validateGuides(value){
   for(const lang of Object.keys(GUIDE_LANGS)){const t=g.translations[lang];if(t==null)continue;if(typeof t.title!=='string'||typeof t.text!=='string'||!t.title.trim()||t.title.length>GUIDE_TITLE_MAX||t.text.length>GUIDE_TEXT_MAX)throw Error('Traduzione del riquadro non valida.');translations[lang]={title:t.title,text:t.text};}
   if(!translations.it)throw Error('Manca il titolo italiano.');
   for(const lang of Object.keys(translations))if(lang!=='it'&&!!translations[lang].text.trim()!==!!translations.it.text.trim())delete translations[lang];
-  const photo=validatePhoto(g.photo);if(!photo||photo.data.length>2*1024*1024)throw Error('Foto del riquadro non valida.');
+  const photo=validatePhoto(g.photo);if(photo&&photo.data.length>2*1024*1024)throw Error('Foto del riquadro non valida.');
   return {id:g.id,translations,photo};
  });
 }
@@ -521,8 +521,8 @@ function renderGuides(){
  clearGuides();if(!session)return;
  session.guides.forEach((g,i)=>{
   const t=g.translations.it,card=element('section',null,'guide-card meter'),title=element('h2',t.title),img=element('img',null,'meter-preview');
-  const file=new File([unb64(g.photo.data)],'foto-guida.jpg',{type:'image/jpeg'}),url=URL.createObjectURL(file);guideURLs.push(url);img.src=url;img.alt=t.title;
-  card.append(title,img,element('p',t.text,'guide-instructions'));
+  const file=g.photo?new File([unb64(g.photo.data)],'foto-guida.jpg',{type:'image/jpeg'}):null;card.append(title);if(file){const url=URL.createObjectURL(file);guideURLs.push(url);img.src=url;img.alt=t.title;card.append(img);}
+  if(t.text)card.append(element('p',t.text,'guide-instructions'));
   const b=guideButton('Condividi guida',()=>openGuideShare({photo:file,translations:g.translations}), 'primary full');b.style.marginTop='12px';card.append(b);
   const adminActions=element('div',null,'guide-actions');adminActions.setAttribute('data-admin-only','');adminActions.hidden=!ADMIN;
   const edit=guideButton('Modifica',e=>openGuideEditor(g.id,e.currentTarget)),up=guideButton('↑ Sposta su',()=>moveGuide(g.id,-1)),down=guideButton('↓ Sposta giù',()=>moveGuide(g.id,1)),del=guideButton('Elimina',()=>deleteGuide(g.id),'danger');
@@ -559,11 +559,13 @@ function openGuideEditor(id=null,anchor=$('new-guide')){
  if(!canOpenEditor(anchor))return;
  cancelSettings();closeGuideEditor();
  const g=id?session.guides.find(x=>x.id===id):null;if(id&&!g)return;if(!g&&session.guides.length>=MAX_GUIDES)return editorBlocked('Hai raggiunto il numero massimo di riquadri.',anchor);
- editingGuide=id;guideEditorForm.reset();$('guide-editor-title').textContent=g?'Modifica riquadro':'Nuovo riquadro';$('guide-photo').required=!g;$('guide-photo-hint').textContent=g?'Lascia vuoto per mantenere la foto attuale.':'Scegli una foto da inserire.';
+ editingGuide=id;guideEditorForm.reset();$('guide-remove-photo').hidden=!g?.photo;$('guide-remove-photo').setAttribute('aria-pressed','false');$('guide-remove-photo').textContent='Rimuovi foto';$('guide-editor-title').textContent=g?'Modifica riquadro':'Nuovo riquadro';$('guide-photo').required=!g;$('guide-photo-hint').textContent=g?.photo?'Lascia vuoto per mantenere la foto attuale.':g?'Nessuna foto presente.':'Scegli una foto da inserire.';
  for(const lang of Object.keys(GUIDE_LANGS)){const t=g?.translations[lang];$('guide-title-'+lang).value=t?.title??'';$('guide-text-'+lang).value=t?.text??'';updateGuideLangState(lang);if(lang!=='it')$('guide-title-'+lang).closest('details').open=false;}
  guideEditorSource=guideSourceKey();refreshGuideTranslationCount();
  $('optional-translations').open=false;msg('guide-editor-error',busy?'Sincronizzazione in corso. Puoi compilare il modulo; attendi prima di salvare.':'');showInlineEditor(guideEditor,anchor.closest('.guide-card')||anchor.closest('.guide-create-bar')||anchor);
 }
+$('guide-remove-photo').addEventListener('click',()=>{const b=$('guide-remove-photo'),remove=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(remove));b.textContent=remove?'Annulla rimozione':'Rimuovi foto';$('guide-photo').value='';$('guide-photo-hint').textContent=remove?'Foto da rimuovere quando salvi.':'Lascia vuoto per mantenere la foto attuale.';});
+$('guide-photo').addEventListener('change',()=>{if(!$('guide-photo').files.length)return;const b=$('guide-remove-photo');b.setAttribute('aria-pressed','false');b.textContent='Rimuovi foto';$('guide-photo-hint').textContent='Nuova foto selezionata.';});
 $('new-guide').addEventListener('click',()=>openGuideEditor());$('guide-editor-cancel').addEventListener('click',closeGuideEditor);guideEditor.addEventListener('cancel',e=>{e.preventDefault();closeGuideEditor();});
 async function sanitizeGuidePhoto(file){
  if(!file?.type.startsWith('image/')||file.size>30*1024*1024)throw Error('Scegli una foto valida fino a 30 MB.');
@@ -606,15 +608,15 @@ guideEditorForm.addEventListener('submit',async e=>{
  const token=epoch,id=editingGuide,generation=guideEditorGeneration,source=guideFields('it'),key=guideSourceKey();
  const current=()=>token===epoch&&ADMIN&&!!session&&accessValid()&&guideEditor.open&&generation===guideEditorGeneration&&editingGuide===id&&guideSourceKey()===key;
  const controller=new AbortController();guideSaveController=controller;const timer=setTimeout(()=>controller.abort(),180000);
- const controls=[...guideEditorForm.querySelectorAll('input,textarea,button[type=submit]')],disabled=controls.map(el=>el.disabled);controls.forEach(el=>el.disabled=true);
+ const controls=[...guideEditorForm.querySelectorAll('input,textarea,button[type=submit],#guide-remove-photo')],disabled=controls.map(el=>el.disabled);controls.forEach(el=>el.disabled=true);
  try{
   if(!source.title)throw Error('Inserisci il nome in italiano.');
   const old=id?session.guides.find(g=>g.id===id):null,file=$('guide-photo').files[0];
   if(id&&!old)throw Error('Riquadro non disponibile.');
   const initial={};for(const lang of Object.keys(GUIDE_LANGS))if(lang!=='it')initial[lang]=guideFields(lang);
   msg('guide-editor-error','Preparazione foto…');
-  const photo=file?await sanitizeGuidePhoto(file):old?.photo;
-  if(!photo)throw Error('Inserisci la foto.');
+  const photo=file?await sanitizeGuidePhoto(file):$('guide-remove-photo').getAttribute('aria-pressed')==='true'?null:(old?.photo??null);
+  if(!old&&!photo)throw Error('Inserisci la foto.');
   if(!current())return;
   const translations=await prepareGuideTranslations(source,initial,current,controller.signal,(lang,t)=>{
    $('guide-title-'+lang).value=t.title;$('guide-text-'+lang).value=t.text;refreshGuideTranslationCount();
@@ -630,17 +632,17 @@ async function deleteGuide(id){if(!ADMIN||!session||isConflict()||busy)return;co
 // Single image with photo and translated instructions, prepared before invoking native sharing.
 function wrapCanvasText(ctx,text,maxWidth){const lines=[];for(const para of text.split('\n')){let line='';for(const word of para.split(/\s+/)){const trial=line?line+' '+word:word;if(ctx.measureText(trial).width<=maxWidth){line=trial;continue;}if(line){lines.push(line);line='';}let part='';for(const ch of word){if(part&&ctx.measureText(part+ch).width>maxWidth){lines.push(part);part='';}part+=ch;}line=part;}lines.push(line);}return lines;}
 async function makeShareImage(photo,t){
- const photoURL=URL.createObjectURL(photo),img=new Image();try{img.src=photoURL;await img.decode();const c=document.createElement('canvas'),ctx=c.getContext('2d'),W=1080,P=66,inner=W-P*2;
+ const photoURL=photo?URL.createObjectURL(photo):null,img=photo?new Image():null;try{if(img){img.src=photoURL;await img.decode();}const c=document.createElement('canvas'),ctx=c.getContext('2d'),W=1080,P=66,inner=W-P*2;
  ctx.font='600 55px Georgia, serif';const titleLines=wrapCanvasText(ctx,t.title,inner);ctx.font='36px system-ui, sans-serif';const bodyLines=t.text.trim()?wrapCanvasText(ctx,t.text,inner):[];
- const scale=Math.min(inner/img.naturalWidth,900/img.naturalHeight),pw=Math.round(img.naturalWidth*scale),ph=Math.round(img.naturalHeight*scale);
+ const scale=img?Math.min(inner/img.naturalWidth,900/img.naturalHeight):0,pw=img?Math.round(img.naturalWidth*scale):0,ph=img?Math.round(img.naturalHeight*scale):0;
  const photoY=144+titleLines.length*69+28,bodyY=photoY+ph+58,H=bodyLines.length?bodyY+bodyLines.length*51+95:photoY+ph+115;c.width=W;c.height=H;
  ctx.fillStyle='#fbf8ef';ctx.fillRect(0,0,W,H);ctx.fillStyle='#142637';ctx.fillRect(0,0,W,110);ctx.fillStyle='#f8e1a4';ctx.font='italic 55px Georgia, serif';ctx.textAlign='center';ctx.fillText('La Pineta',W/2,72);
  ctx.textAlign='left';ctx.fillStyle='#142637';ctx.font='600 55px Georgia, serif';titleLines.forEach((line,i)=>ctx.fillText(line,P,180+i*69));
- ctx.fillStyle='#e7e2d5';ctx.fillRect(P,photoY,inner,ph);ctx.drawImage(img,(W-pw)/2,photoY,pw,ph);
+ if(img){ctx.fillStyle='#e7e2d5';ctx.fillRect(P,photoY,inner,ph);ctx.drawImage(img,(W-pw)/2,photoY,pw,ph);}
  ctx.fillStyle='#142637';ctx.font='36px system-ui, sans-serif';bodyLines.forEach((line,i)=>ctx.fillText(line,P,bodyY+i*51));
  ctx.fillStyle='#80602d';ctx.fillRect(P,H-55,inner,2);
  const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));if(!blob)throw Error('Immagine non generata.');return new File([blob],'la-pineta-guida.jpg',{type:'image/jpeg'});
- }finally{URL.revokeObjectURL(photoURL);}
+ }finally{if(photoURL)URL.revokeObjectURL(photoURL);}
 }
 function releaseSharedImage(){if(shareURL)URL.revokeObjectURL(shareURL);shareURL=null;shareGenerated=null;guidePreview.removeAttribute('src');guidePreview.hidden=true;guideDownload.removeAttribute('href');guideDownload.hidden=true;guideSend.disabled=true;}
 function cancelGuideTranslation(){translationController?.abort();translationController=null;$('translate-notes').disabled=false;}
