@@ -599,16 +599,16 @@ function selectGuideLanguage(){
  $('guide-language-buttons').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  $('guide-translation').hidden=lang==='it'||!!t;
  $('translated-title').value=t?.title||shareGuide.titles?.[lang]||'';
+ $('translated-notes').maxLength=shareGuide.meter?4000:2000;
  $('translated-notes').value=t?.text||'';
  if(t){prepareSharedImage();return;}
- if(shareGuide.meter){$('guide-translation').hidden=true;msg('guide-share-status','Questa nota non ha ancora una traduzione salvata. Apri Modifica foto e note in amministrazione e premi Salva e pubblica.',true);return;}
  $('guide-translation').hidden=true;translateGuideNotes();
 }
 function openGuideShare(data){if(!session||!accessValid())return;closeGuideShare();shareGuide={...data,translations:{...data.translations}};guideLang.replaceChildren();$('guide-language-buttons').replaceChildren();for(const [code,label] of Object.entries(GUIDE_LANGS)){const option=element('option',label);option.value=code;guideLang.append(option);const button=element('button',({it:'🇮🇹',en:'🇬🇧',fr:'🇫🇷',de:'🇩🇪',es:'🇪🇸',pl:'🇵🇱'})[code]+' '+label,'share-language-option');button.type='button';button.dataset.lang=code;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{guideLang.value=code;selectGuideLanguage();});$('guide-language-buttons').append(button);}guideLang.value='it';guideShare.showModal();guideShare.scrollTop=0;selectGuideLanguage();}
 function openMeterGuide(m){
  const type=m===electric?'electric':'water',titles=m===electric?{it:'Contatore elettrico',en:'Electricity meter',fr:'Compteur électrique',de:'Stromzähler',es:'Contador eléctrico',pl:'Licznik energii elektrycznej'}:{it:'Contatore acqua',en:'Water meter',fr:'Compteur d’eau',de:'Wasserzähler',es:'Contador de agua',pl:'Wodomierz'};
  const notes=(session.meterNotes[type]||'').trim(),translations={};
- const saved=session.meterTranslations?.[type];for(const lang of Object.keys(GUIDE_LANGS)){if(!notes||lang==='it')translations[lang]={title:titles[lang],text:notes};else if(saved?.source===notes&&saved.texts[lang])translations[lang]={title:titles[lang],text:saved.texts[lang]};}
+ const saved=session.meterTranslations?.[type];for(const lang of Object.keys(GUIDE_LANGS)){if(!notes||lang==='it')translations[lang]={title:titles[lang],text:notes};else if(saved?.source===notes&&saved.texts?.[lang])translations[lang]={title:titles[lang],text:saved.texts[lang]};}
  openGuideShare({photo:m.photo,translations,titles,meter:true,demoWarnings:m.isDemo?m.demoCaptions:null});
 }
 guideLang.addEventListener('change',selectGuideLanguage);
@@ -616,7 +616,7 @@ for(const id of ['translated-title','translated-notes'])$(id).addEventListener('
 $('preview-translation').addEventListener('click',()=>{
  if(!shareGuide||!session||!accessValid()||guideLang.value==='it')return;
  const title=$('translated-title').value.trim(),text=$('translated-notes').value.trim();
- if(!title||(shareGuide.translations.it.text.trim()&&!text)||title.length>100||text.length>2000){msg('guide-share-status','Completa nome e note nella lingua selezionata.',true);return;}
+ if(!title||(shareGuide.translations.it.text.trim()&&!text)||title.length>100||text.length>(shareGuide.meter?4000:2000)){msg('guide-share-status','Completa nome e note nella lingua selezionata.',true);return;}
  shareGuide.translations[guideLang.value]={title,text};prepareSharedImage();
 });
 async function translateGuideNotes(){
@@ -624,25 +624,43 @@ async function translateGuideNotes(){
  if(!data||lang==='it'||!session||!accessValid())return;
  const controller=new AbortController();translationController=controller;
  const button=$('translate-notes');button.disabled=true;let translator;
- const current=()=>token===shareEpoch&&guideShare.open&&session&&accessValid()&&!controller.signal.aborted;
- msg('guide-share-status','Traduzione automatica in corso…');
+ const timer=setTimeout(()=>controller.abort(),90000);
+ const active=()=>token===shareEpoch&&guideShare.open&&session&&accessValid();
+ const current=()=>active()&&!controller.signal.aborted;
+ const source=data.translations.it,knownTitle=data.titles?.[lang]||'';
+ const valid=(title,text)=>title.trim()&&(!source.text.trim()||text.trim())&&title.trim().length<=100&&text.trim().length<=(data.meter?4000:2000);
+ msg('guide-share-status','Traduzione in '+GUIDE_LANGS[lang]+'…');
+ let title=knownTitle,text='';
  try{
-  if(typeof Translator==='undefined')throw Error('Traduzione automatica non supportata.');
-  const config={sourceLanguage:'it',targetLanguage:lang};
-  if(await Translator.availability(config)==='unavailable')throw Error('Lingua non disponibile.');
-  if(!current())return;
-  translator=await Translator.create({...config,signal:controller.signal});
-  if(!current())return;
-  const title=data.titles?.[lang]||await translator.translate(data.translations.it.title,{signal:controller.signal});
-  const text=data.translations.it.text.trim()?await translator.translate(data.translations.it.text,{signal:controller.signal}):'';
-  if(!current())return;
-  if(!title.trim()||(data.translations.it.text.trim()&&!text.trim()))throw Error('Traduzione incompleta.');
+  try{
+   if(typeof Translator==='undefined')throw Error('Traduttore locale non disponibile.');
+   const config={sourceLanguage:'it',targetLanguage:lang};
+   if(await Translator.availability(config)==='unavailable')throw Error('Lingua non disponibile.');
+   if(!current())return;
+   translator=await Translator.create({...config,signal:controller.signal});
+   if(!current())return;
+   title=knownTitle||await translator.translate(source.title,{signal:controller.signal});
+   text=source.text.trim()?await translator.translate(source.text,{signal:controller.signal}):'';
+   if(!valid(title,text))throw Error('Traduzione incompleta.');
+  }catch{
+   if(!current())throw Error('Traduzione interrotta.');
+   title=knownTitle;text='';
+   if(!confirm('Traduttore locale non disponibile. Vuoi tradurre in '+GUIDE_LANGS[lang]+' con MyMemory (Translated.net)? Saranno trasmessi soltanto '+(knownTitle?'le note':'il titolo e le eventuali note')+'. Il servizio può elaborare e conservare il testo. Foto, PIN, token e archivio non saranno inviati. Conferma solo se il testo non contiene informazioni riservate.'))throw Error('Traduzione online non autorizzata.');
+   if(!current())return;
+   msg('guide-share-status','Traduzione online in '+GUIDE_LANGS[lang]+'…');
+   title=knownTitle||await onlineMeterTranslation(source.title,lang,controller.signal);
+   if(!current())return;
+   text=source.text.trim()?await onlineMeterTranslation(source.text,lang,controller.signal):'';
+  }
+  if(!current())throw Error('Traduzione interrotta.');
+  if(!valid(title,text))throw Error('Traduzione incompleta o troppo lunga.');
   data.translations[lang]={title:title.trim(),text:text.trim()};
-  $('translated-title').value=title;$('translated-notes').value=text;
+  $('translated-title').value=title.trim();$('translated-notes').value=text.trim();
   $('guide-translation').hidden=true;
   await prepareSharedImage();
- }catch{if(current()){$('guide-translation').hidden=false;msg('guide-share-status','Traduzione automatica non disponibile su questo dispositivo. Inserisci o incolla la traduzione.',true);}}
- finally{try{translator?.destroy();}catch{}if(translationController===controller){translationController=null;button.disabled=false;}}
+ }catch(err){
+  if(active()){$('guide-translation').hidden=false;msg('guide-share-status',(controller.signal.aborted?'Tempo di traduzione scaduto.':err.message||'Traduzione non disponibile.')+' Riprova oppure inserisci la traduzione.',true);}
+ }finally{clearTimeout(timer);try{translator?.destroy();}catch{}if(translationController===controller){translationController=null;button.disabled=false;}}
 }
 $('translate-notes').addEventListener('click',translateGuideNotes);
 $('guide-share-cancel').addEventListener('click',closeGuideShare);guideShare.addEventListener('cancel',e=>{e.preventDefault();closeGuideShare();});
