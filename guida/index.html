@@ -5,7 +5,7 @@
 <meta name="guide-revision" content="120-parallax-pwa">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Pineta · Guest Guide — V127</title>
+<title>La Pineta · Guest Guide — V128</title>
 <meta name="description" content="La Pineta · Guest Guide. La guida per il tuo soggiorno a Pula, disponibile anche offline.">
 <link rel="canonical" href="https://tyenko.github.io/La-Pineta-Guest-Guide/guida/">
 <meta property="og:type" content="website">
@@ -448,7 +448,7 @@ Vi auguriamo un soggiorno piacevole e rilassante.</p></section>
 <details id="offline-details"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3M10 19h4"/></svg><span id="offline-title">Installa la guida sul telefono</span></summary>
 <p id="offline-instructions"></p><button id="offline-install" type="button" hidden>Installa La Pineta</button></details>
 <p class="offline-state" id="offline-status" role="status" aria-live="polite"></p></aside>
-<footer><span><svg aria-hidden="true"><use href="#i-heart"/></svg>Goditi il tuo soggiorno a La Pineta</span><span class="lang" id="footer-language">IT</span><span class="copy"><span class="footer-logo" aria-hidden="true"></span><span class="footer-copyright">© La Pineta 2025</span></span></footer><small class="pineta-trial-version">Versione 127</small>
+<footer><span><svg aria-hidden="true"><use href="#i-heart"/></svg>Goditi il tuo soggiorno a La Pineta</span><span class="lang" id="footer-language">IT</span><span class="copy"><span class="footer-logo" aria-hidden="true"></span><span class="footer-copyright">© La Pineta 2025</span></span></footer><small class="pineta-trial-version">Versione 128</small>
 <details class="photo-credits" id="photo-credits"><summary id="credits-label">Crediti fotografici</summary><ul><li><strong>Su Guventeddu</strong> — <a href="https://www.sardenya.it/en/destinations/pula-e-teulada/spiagge/su-guventeddu" target="_blank" rel="noopener noreferrer">Sardenya</a></li><li><strong>Sa Colonia – Chia</strong> — <span class="credit-provided">Foto fornita dalla struttura</span></li><li><strong>Chia – Su Giudeu</strong> — <a href="https://commons.wikimedia.org/wiki/File:Chia_beach,_Sardinia,_Italy.jpg" target="_blank" rel="noopener noreferrer">emmequadro61</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> · <span class="credit-adapted">Immagine adattata</span></li><li><strong>Tuerredda</strong> — <span class="credit-provided">Foto fornita dalla struttura</span></li><li><strong>Piazza del Popolo</strong> — <a href="https://medium.com/@angelotolu/teatro-maria-carta-finalmente-c6737cabdfae" target="_blank" rel="noopener noreferrer">Angelo Tolu / Medium</a></li><li><strong>Festa di Sant’Efisio</strong> — <span class="credit-provided">Foto fornita dalla struttura</span></li><li><strong>Chiesa di Sant’Efisio</strong> — <span class="credit-provided">Foto fornita dalla struttura</span></li><li><strong>Festa a mare dell’Assunta</strong> — <a href="https://www.castedduonline.it/nora-festa-dellassunta-tra-messa-processione-in-mare-e-fuochi-dartificio/" target="_blank" rel="noopener noreferrer">Cristian Gonzalez / Casteddu Online</a></li><li><strong>Area archeologica di Nora</strong> — <a href="https://www.getyourguide.com/tr-tr/assemini-l160529/biletler-dahil-nora-arkeolojik-alan-turu-t624156/" target="_blank" rel="noopener noreferrer">GetYourGuide</a></li><li><strong>Acquario di Nora – Laguna di Nora</strong> — <a href="https://aquariumpedia.com/en/i/676-laguna-di-nora/" target="_blank" rel="noopener noreferrer">Aquariumpedia</a></li><li><strong>BluFan – Parco acquatico</strong> — <a href="https://www.liveticket.it/evento.aspx?Id=30452&amp;InstantBuy=1" target="_blank" rel="noopener noreferrer">Liveticket</a></li><li><strong>Museo archeologico Giovanni Patroni</strong> — <a href="https://www.sardegnalive.net/in-sardegna/cagliari/riapre-il-museo-giovanni-patroni-a-pula-un-nuovo-capitolo-per-la-cultura-locale-se56febz" target="_blank" rel="noopener noreferrer">Sardegna Live</a></li></ul></details>
 <script>
 const data={
@@ -621,7 +621,35 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
  const shareUi={it:['Scegli la lingua del destinatario.','Condividi posizione','Annulla'],en:['Choose the recipient’s language.','Share location','Cancel'],de:['Sprache des Empfängers auswählen.','Standort teilen','Abbrechen'],fr:['Choisissez la langue du destinataire.','Partager la position','Annuler'],es:['Elige el idioma del destinatario.','Compartir ubicación','Cancelar'],pl:['Wybierz język odbiorcy.','Udostępnij lokalizację','Anuluj']};
  let shareKind='guida',shareFeedback=null,selectedShareLang='it';
  const shareConfirm={it:'Condividi',en:'Share',de:'Teilen',fr:'Partager',es:'Compartir',pl:'Udostępnij'};
- function selectShareLang(lang){selectedShareLang=lang;shareOptions.querySelectorAll('[data-share-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.shareLang===lang)));}
+ const shareImageCache=new Map();
+ let readyShareFile=null, shareGeneration=0;
+ function shareUrl(){return 'https://tyenko.github.io/La-Pineta-Guest-Guide/guida/'+shareKind+'-'+selectedShareLang+'.html';}
+ function selectShareLang(lang){
+  selectedShareLang=lang;
+  shareOptions.querySelectorAll('[data-share-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.shareLang===lang)));
+  prepareShareFile();
+ }
+ async function prepareShareFile(){
+  const generation=++shareGeneration, confirm=byId('share-language-confirm');
+  readyShareFile=null;confirm.disabled=false;
+  if(typeof navigator.share!=='function'||typeof navigator.canShare!=='function')return;
+  const name='la-pineta-'+shareKind+'-'+selectedShareLang+'.jpg';
+  confirm.disabled=true;
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),6000);
+  try{
+   let file=shareImageCache.get(name);
+   if(!file){
+    const response=await fetch(new URL(name,shareUrl()),{signal:controller.signal});
+    if(!response.ok)throw Error('Image unavailable');
+    const blob=await response.blob();
+    if(!blob.type.startsWith('image/'))throw Error('Not an image');
+    file=new File([blob],name,{type:'image/jpeg'});
+    shareImageCache.set(name,file);
+   }
+   if(generation===shareGeneration&&navigator.canShare({files:[file],text:shareUrl()}))readyShareFile=file;
+  }catch{}
+  finally{clearTimeout(timer);if(generation===shareGeneration)confirm.disabled=false;}
+ }
  for(const lang of ['it','en','fr','de','es','pl']){
   const original=document.querySelector('.language-button[data-lang="'+lang+'"]');
   const button=document.createElement('button');button.type='button';button.className='share-language-option';button.dataset.shareLang=lang;
@@ -644,9 +672,12 @@ document.querySelector('#back').addEventListener('click',()=>{location.hash='gui
  });
  shareOptions.addEventListener('click',e=>{const button=e.target.closest('[data-share-lang]');if(button)selectShareLang(button.dataset.shareLang);});
  byId('share-language-confirm').addEventListener('click',async ()=>{
-  const url='https://tyenko.github.io/La-Pineta-Guest-Guide/guida/'+shareKind+'-'+selectedShareLang+'.html';
+  const url=shareUrl(),file=readyShareFile;
   closeShare();
-  if(typeof navigator.share==='function'){try{await navigator.share({url});return;}catch(e){if(e.name==='AbortError')return;}}
+  if(typeof navigator.share==='function'){
+   if(file){try{await navigator.share({files:[file],text:url});return;}catch(e){if(e.name==='AbortError')return;}}
+   try{await navigator.share({url});return;}catch(e){if(e.name==='AbortError')return;}
+  }
   try{await navigator.clipboard.writeText(url);if(shareFeedback)shareFeedback.textContent=extraText()[5];}catch{window.prompt(extraText()[4],url);}
  });
 
