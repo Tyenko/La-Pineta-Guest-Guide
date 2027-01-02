@@ -1,8 +1,8 @@
-/* La Pineta V138. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
-const CACHE = 'pineta-guida-core-138-cartellino';
+/* La Pineta V139. Independent standard directory scope. Offline core uses an integrity-verified, complete HTML file. */
+const CACHE = 'pineta-guida-core-139-parcheggio-centro';
 const BASE = new URL('./',self.location.href);
 const PAGE = new URL('index.html',BASE).href;
-const INTEGRITY = "sha256-FdRRa0PtzCSwRT+zo4+jNs0oVI6iKrXkXgwbv35GQN0=";
+const INTEGRITY = "sha256-HVaSoeazTDv0h8gf0W8ZA2fOqjFobxUoOa+y5cgtbaw=";
 const MANAGER_PAGE = new URL("gestori.html",BASE).href;
 const MANAGER_INTEGRITY = "sha256-c6N2VmTLpzyxSYZTlAxSant1tzSv0ZbteJ3pMen4y+o= sha256-mYjH9OxW1gOSbLGXF6ky5IUJCxbER/VP2GWE+vT+TfI=";
 const GALLERY = new URL('foto-casa.json',BASE).href;
